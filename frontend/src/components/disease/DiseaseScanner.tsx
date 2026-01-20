@@ -125,7 +125,8 @@ export function DiseaseScanner() {
       formData.append('image', imageFile);
       formData.append('cropType', selectedCrop);
 
-      const response = await fetch('http://localhost:5000/api/crop/analyze', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const response = await fetch(`${API_URL}/api/crop/analyze`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`

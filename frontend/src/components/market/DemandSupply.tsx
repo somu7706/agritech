@@ -129,12 +129,13 @@ export function DemandSupply() {
   const analyzeSupply = async (region: DemandRegion) => {
     setAnalyzingRegion(region.id);
     try {
-      const res = await axios.post('http://localhost:5000/api/market/analyze-supply', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await axios.post(`${API_URL}/api/market/analyze-supply`, {
         crop: region.crops[0], // Analyze primary crop for now
         shortageRegion: region.name
       });
       if (res.data.success) {
-        setAnalysisResults(prev => ({ ...prev, [region.id]: res.data.data }));
+        setAnalysisResult(prev => ({ ...prev, [region.id]: res.data.data }));
       }
     } catch (e) {
       console.error("Analysis failed", e);
@@ -146,7 +147,8 @@ export function DemandSupply() {
   const generateDraft = async (buyer: Buyer) => {
     setIsDrafting(true);
     try {
-      const res = await axios.post('http://localhost:5000/api/market/draft-message', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await axios.post(`${API_URL}/api/market/draft-message`, {
         crop: buyer.preferredCrops[0],
         location: 'My Farm',
         quantity: '5 Tons', // Mock default

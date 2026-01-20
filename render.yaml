@@ -1,0 +1,29 @@
+services:
+  # Backend Node.js Service
+  - type: web
+    name: agritech-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node src/server.js
+    root: backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: agritech-ml-service
+          property: url
+
+  # ML Python Service
+  - type: web
+    name: agritech-ml-service
+    env: python
+    buildCommand: |
+      pip install -r requirements.txt
+      python download_datasets.py
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000
+    root: ml_service
+    envVars:
+      - key: PORT
+        value: 10000
