@@ -1,0 +1,101 @@
+Crop,Area,Production,Season,State
+Chili,0.99,2.46,Annual,Punjab
+Onion,2.31,4.46,Rabi,Maharashtra
+Maize,2.8,10.95,Kharif,Karnataka
+Maize,1.92,6.79,Annual,Telangana
+Sugarcane,0.56,1.33,Annual,Tamil Nadu
+Maize,2.0,4.89,Rabi,Punjab
+Tomato,1.56,4.33,Kharif,Punjab
+Chili,1.57,6.62,Rabi,Karnataka
+Onion,2.21,5.09,Rabi,Karnataka
+Maize,1.82,5.12,Kharif,Telangana
+Cotton,1.46,5.8,Rabi,Maharashtra
+Onion,2.52,8.36,Annual,Karnataka
+Rice,2.93,12.21,Annual,Punjab
+Wheat,0.5,2.12,Kharif,Tamil Nadu
+Chili,2.27,9.06,Annual,Tamil Nadu
+Sugarcane,2.08,6.49,Rabi,Tamil Nadu
+Tomato,1.81,5.21,Annual,Telangana
+Cotton,2.22,7.25,Rabi,Maharashtra
+Cotton,1.59,6.16,Rabi,Karnataka
+Tomato,1.66,4.13,Kharif,Telangana
+Sugarcane,1.29,5.63,Kharif,Maharashtra
+Maize,0.75,1.53,Kharif,Telangana
+Chili,1.4,5.64,Rabi,Punjab
+Cotton,1.34,4.88,Annual,Andhra Pradesh
+Sugarcane,1.2,4.03,Kharif,Punjab
+Wheat,1.24,3.69,Rabi,Maharashtra
+Maize,1.92,4.79,Kharif,Tamil Nadu
+Rice,2.25,7.72,Rabi,Karnataka
+Sugarcane,0.89,1.81,Kharif,Punjab
+Tomato,1.58,3.72,Annual,Punjab
+Maize,2.04,8.07,Annual,Tamil Nadu
+Chili,2.69,9.77,Rabi,Punjab
+Cotton,0.57,2.39,Annual,Karnataka
+Cotton,2.13,3.97,Annual,Tamil Nadu
+Rice,1.01,1.83,Rabi,Maharashtra
+Onion,2.54,4.99,Rabi,Maharashtra
+Chili,1.68,6.34,Kharif,Telangana
+Tomato,1.06,2.12,Annual,Maharashtra
+Cotton,0.42,1.38,Rabi,Maharashtra
+Onion,1.63,4.97,Annual,Telangana
+Chili,0.69,1.49,Rabi,Andhra Pradesh
+Rice,2.17,8.19,Kharif,Punjab
+Tomato,2.78,5.78,Rabi,Punjab
+Chili,0.37,1.58,Annual,Maharashtra
+Cotton,0.9,3.54,Kharif,Andhra Pradesh
+Wheat,1.48,5.95,Rabi,Punjab
+Cotton,1.61,5.96,Rabi,Andhra Pradesh
+Maize,2.08,6.29,Kharif,Telangana
+Maize,1.52,6.04,Annual,Telangana
+Chili,1.28,3.71,Annual,Tamil Nadu
+Tomato,1.68,4.94,Kharif,Andhra Pradesh
+Wheat,0.94,3.8,Annual,Punjab
+Tomato,2.68,11.96,Rabi,Andhra Pradesh
+Rice,1.94,5.99,Rabi,Telangana
+Tomato,0.52,0.99,Kharif,Andhra Pradesh
+Sugarcane,1.17,4.74,Rabi,Punjab
+Maize,0.94,1.84,Rabi,Maharashtra
+Maize,1.89,5.02,Rabi,Punjab
+Wheat,2.68,7.86,Rabi,Telangana
+Sugarcane,2.27,10.21,Kharif,Andhra Pradesh
+Maize,0.41,1.21,Kharif,Karnataka
+Sugarcane,2.97,13.09,Rabi,Andhra Pradesh
+Onion,2.36,5.47,Annual,Telangana
+Onion,2.91,6.12,Annual,Telangana
+Cotton,1.92,8.31,Rabi,Telangana
+Onion,1.68,5.91,Kharif,Tamil Nadu
+Chili,0.39,1.39,Annual,Karnataka
+Onion,0.93,2.48,Kharif,Andhra Pradesh
+Rice,1.1,3.85,Rabi,Karnataka
+Sugarcane,1.11,3.63,Rabi,Tamil Nadu
+Chili,1.25,3.81,Annual,Karnataka
+Tomato,0.91,3.65,Annual,Tamil Nadu
+Rice,0.88,3.33,Kharif,Karnataka
+Maize,0.86,3.44,Rabi,Tamil Nadu
+Wheat,2.98,5.48,Kharif,Karnataka
+Sugarcane,2.21,7.88,Rabi,Andhra Pradesh
+Chili,2.78,7.61,Rabi,Punjab
+Cotton,1.1,2.32,Rabi,Maharashtra
+Maize,2.66,5.38,Annual,Maharashtra
+Wheat,1.74,6.41,Annual,Telangana
+Cotton,1.4,3.01,Rabi,Telangana
+Rice,1.44,4.56,Rabi,Karnataka
+Onion,2.05,8.67,Annual,Karnataka
+Cotton,2.97,13.12,Rabi,Karnataka
+Rice,2.53,7.36,Annual,Tamil Nadu
+Onion,0.58,1.47,Rabi,Maharashtra
+Chili,2.66,7.68,Kharif,Karnataka
+Onion,2.27,6.57,Kharif,Punjab
+Chili,1.78,4.6,Rabi,Telangana
+Maize,1.12,2.21,Kharif,Karnataka
+Sugarcane,2.36,6.03,Kharif,Telangana
+Chili,2.31,9.71,Kharif,Telangana
+Cotton,0.5,2.09,Annual,Andhra Pradesh
+Rice,2.72,6.65,Kharif,Punjab
+Sugarcane,2.85,8.39,Kharif,Punjab
+Onion,0.62,1.83,Kharif,Andhra Pradesh
+Cotton,2.45,9.43,Rabi,Tamil Nadu
+Wheat,1.14,2.23,Rabi,Maharashtra
+Wheat,2.32,10.2,Kharif,Andhra Pradesh
+Chili,1.47,4.31,Rabi,Andhra Pradesh
