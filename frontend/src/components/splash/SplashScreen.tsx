@@ -82,97 +82,163 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         transition={{ duration: 0.6 }}
         className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden"
       >
-        {/* Dynamic Background with Farm + AI overlay */}
+        {/* Cinematic Background Transition */}
         <div className="absolute inset-0">
-          {/* Base gradient */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/20 dark:from-background dark:via-primary/5 dark:to-neon-green/10"
-          />
-          
-          {/* AI Grid Pattern */}
+          {/* Base Sky Transition */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.3 }}
-            transition={{ delay: 0.5, duration: 1 }}
-            className="absolute inset-0 grid-pattern"
+            animate={{
+              background: loadingProgress < 30
+                ? 'linear-gradient(to bottom, #020617 0%, #0f172a 100%)' // Pitch Black Night
+                : loadingProgress < 60
+                  ? 'linear-gradient(to bottom, #1e1b4b 0%, #312e81 100%)' // Deep Blue Pre-dawn
+                  : loadingProgress < 85
+                    ? 'linear-gradient(to bottom, #4338ca 0%, #fb923c 100%)' // Morning Glow
+                    : 'linear-gradient(to bottom, #fb923c 0%, #fef3c7 100%)'  // Golden Sunrise
+            }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+            className="absolute inset-0"
           />
-          
-          {/* Animated AI Neural Network Lines */}
-          <svg className="absolute inset-0 w-full h-full" style={{ opacity: 0.15 }}>
-            <motion.path
-              d="M0 50% Q 25% 30%, 50% 50% T 100% 50%"
-              stroke="hsl(var(--primary))"
-              strokeWidth="2"
-              fill="none"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 2, ease: "easeInOut" }}
-            />
-            <motion.path
-              d="M0 70% Q 35% 50%, 60% 70% T 100% 60%"
-              stroke="hsl(var(--neon-blue))"
-              strokeWidth="1.5"
-              fill="none"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 2.5, delay: 0.3 }}
-            />
-          </svg>
-          
-          {/* Floating particles */}
-          {[...Array(20)].map((_, i) => (
+
+          {/* Stars (Night Phase) */}
+          {loadingProgress < 50 && (
+            <div className="absolute inset-0 pointer-events-none">
+              {[...Array(30)].map((_, i) => (
+                <motion.div
+                  key={`star-${i}`}
+                  initial={{
+                    x: Math.random() * 2000,
+                    y: Math.random() * 1000,
+                    opacity: Math.random(),
+                    scale: Math.random() * 0.5 + 0.5
+                  }}
+                  animate={{ opacity: [0.1, 0.8, 0.1] }}
+                  transition={{ duration: 2 + Math.random() * 3, repeat: Infinity }}
+                  className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_5px_white]"
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Crescent Moon (Night Phase) */}
+          <motion.div
+            animate={{
+              opacity: loadingProgress < 60 ? (60 - loadingProgress) / 60 : 0,
+              y: loadingProgress * 1.5 - 50,
+              x: 100 + loadingProgress * 0.5
+            }}
+            className="absolute top-20 left-20 pointer-events-none"
+          >
+            <div className="relative w-16 h-16 rounded-full bg-white/90 shadow-[0_0_40px_rgba(255,255,255,0.4)]">
+              <div className="absolute -top-2 left-4 w-16 h-16 rounded-full bg-[#020617]" />
+            </div>
+          </motion.div>
+
+          {/* Rain & Wind Effect (Night Phase) */}
+          <AnimatePresence>
+            {loadingProgress < 70 && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.8 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 pointer-events-none"
+              >
+                {[...Array(80)].map((_, i) => (
+                  <motion.div
+                    key={`rain-${i}`}
+                    initial={{
+                      x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1600),
+                      y: -20,
+                      opacity: Math.random() * 0.4 + 0.3
+                    }}
+                    animate={{
+                      y: (typeof window !== 'undefined' ? window.innerHeight : 1200) + 20,
+                      x: `calc(${Math.random() * 100}vw + 150px)` // Wind Slant
+                    }}
+                    transition={{
+                      duration: 0.5 + Math.random() * 0.3,
+                      repeat: Infinity,
+                      ease: "linear",
+                      delay: Math.random() * 2
+                    }}
+                    className="absolute w-[2px] h-10 bg-blue-100/40"
+                    style={{ transform: 'rotate(20deg)' }}
+                  />
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Blowing Leaves (Agricultural Wind Effect) */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {[...Array(12)].map((_, i) => (
+              <motion.div
+                key={`leaf-${i}`}
+                initial={{
+                  x: -100,
+                  y: Math.random() * 1000,
+                  rotate: 0,
+                  opacity: 0
+                }}
+                animate={{
+                  x: 2000,
+                  y: [null, Math.random() * 800],
+                  rotate: 720,
+                  opacity: loadingProgress < 80 ? [0, 0.4, 0] : 0
+                }}
+                transition={{
+                  duration: 4 + Math.random() * 4,
+                  repeat: Infinity,
+                  delay: i * 0.8,
+                  ease: "linear"
+                }}
+                className="absolute"
+              >
+                <Leaf className="h-4 w-4 text-emerald-500/30" />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Wind Streaks (Subtle movement) */}
+          <motion.div
+            animate={{ x: [-500, 500], opacity: loadingProgress < 60 ? 0.3 : 0 }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 pointer-events-none overflow-hidden"
+          >
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-[2px] w-[600px] bg-white/10 blur-sm absolute" style={{ top: `${20 + i * 15}%`, left: `${Math.random() * 100}%` }} />
+            ))}
+          </motion.div>
+
+          {/* Sunrise Glow (Rising Sun) */}
+          <motion.div
+            initial={{ y: '100%', opacity: 0 }}
+            animate={{
+              y: loadingProgress > 50 ? `${120 - (loadingProgress - 40) * 1.8}%` : '100%',
+              opacity: loadingProgress > 50 ? (loadingProgress - 50) / 50 : 0
+            }}
+            className="absolute bottom-[-100px] left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-t from-yellow-500 via-orange-500 to-red-500 blur-[80px] z-0"
+          >
+            {/* Core Sun disk */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-yellow-200 shadow-[0_0_100px_gold]" />
+          </motion.div>
+
+          {/* Lightning Flash (Random during early night) */}
+          {loadingProgress < 40 && (
             <motion.div
-              key={i}
-              initial={{ 
-                x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
-                y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 800),
-                scale: 0,
-                opacity: 0
+              animate={{
+                opacity: [0, 0, 0.8, 0.1, 1, 0, 0, 0]
               }}
-              animate={{ 
-                y: [null, Math.random() * -100],
-                scale: [0, Math.random() * 0.5 + 0.5],
-                opacity: [0, 0.6, 0]
-              }}
-              transition={{ 
-                duration: 4 + Math.random() * 3,
+              transition={{
+                duration: 4,
                 repeat: Infinity,
-                delay: i * 0.2,
-                ease: "easeOut"
+                times: [0, 0.05, 0.07, 0.08, 0.1, 0.12, 0.2, 1]
               }}
-              className="absolute w-2 h-2 rounded-full bg-primary/40"
+              className="absolute inset-0 bg-blue-100 mix-blend-overlay"
             />
-          ))}
-          
-          {/* Glowing orbs */}
-          <motion.div
-            animate={{ 
-              scale: [1, 1.3, 1], 
-              opacity: [0.2, 0.4, 0.2],
-              x: [0, 20, 0],
-              y: [0, -10, 0]
-            }}
-            transition={{ duration: 5, repeat: Infinity }}
-            className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-primary/20 blur-3xl"
-          />
-          <motion.div
-            animate={{ 
-              scale: [1.2, 1, 1.2], 
-              opacity: [0.15, 0.3, 0.15],
-              x: [0, -15, 0],
-              y: [0, 15, 0]
-            }}
-            transition={{ duration: 6, repeat: Infinity }}
-            className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-neon-blue/15 blur-3xl"
-          />
-          <motion.div
-            animate={{ scale: [1, 1.4, 1], opacity: [0.1, 0.25, 0.1] }}
-            transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-            className="absolute top-1/2 right-1/3 w-48 h-48 rounded-full bg-neon-green/20 blur-3xl"
-          />
+          )}
+
+          {/* Fog Layer */}
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-40" />
         </div>
 
         {/* Main Content */}
@@ -189,11 +255,11 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           <motion.div
             initial={{ scale: 0, rotate: -180 }}
             animate={{ scale: 1, rotate: 0 }}
-            transition={{ 
-              type: "spring", 
-              stiffness: 150, 
+            transition={{
+              type: "spring",
+              stiffness: 150,
               damping: 15,
-              delay: 0.3 
+              delay: 0.3
             }}
             className="mb-8"
           >
@@ -206,7 +272,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               >
                 <div className="w-40 h-40 rounded-full border border-dashed border-primary/40 dark:border-neon-green/40" />
               </motion.div>
-              
+
               {/* Middle rotating ring - opposite direction */}
               <motion.div
                 animate={{ rotate: -360 }}
@@ -215,7 +281,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               >
                 <div className="w-32 h-32 rounded-full border border-dotted border-neon-blue/30" />
               </motion.div>
-              
+
               {/* Main logo with glow */}
               <motion.div
                 animate={{ scale: [1, 1.05, 1] }}
@@ -223,7 +289,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
                 className="relative h-24 w-24 rounded-full bg-gradient-to-br from-primary via-primary to-neon-green/80 dark:from-neon-green/90 dark:to-primary flex items-center justify-center shadow-2xl neon-glow"
               >
                 <Sprout className="h-12 w-12 text-primary-foreground" />
-                
+
                 {/* Inner pulse ring */}
                 <motion.div
                   animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
@@ -231,35 +297,35 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
                   className="absolute inset-0 rounded-full bg-primary/30"
                 />
               </motion.div>
-              
+
               {/* Orbiting icons */}
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
                 className="absolute w-48 h-48"
               >
-                <motion.div 
+                <motion.div
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                   className="absolute top-0 left-1/2 -translate-x-1/2 p-2 rounded-full bg-agri-sun/20 backdrop-blur-sm"
                 >
                   <Sun className="h-5 w-5 text-agri-sun" />
                 </motion.div>
-                <motion.div 
+                <motion.div
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
                   className="absolute bottom-0 left-1/2 -translate-x-1/2 p-2 rounded-full bg-agri-water/20 backdrop-blur-sm"
                 >
                   <Droplets className="h-5 w-5 text-agri-water" />
                 </motion.div>
-                <motion.div 
+                <motion.div
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity, delay: 1 }}
                   className="absolute left-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-primary/20 backdrop-blur-sm"
                 >
                   <Leaf className="h-5 w-5 text-primary" />
                 </motion.div>
-                <motion.div 
+                <motion.div
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity, delay: 1.5 }}
                   className="absolute right-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-neon-blue/20 backdrop-blur-sm"
@@ -281,7 +347,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               {t('app.name')}
             </span>
           </motion.h1>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -314,7 +380,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               </p>
               <span className="text-5xl text-primary/30 absolute -bottom-6 -right-2">"</span>
             </div>
-            
+
             <AnimatePresence>
               {showAuthor && (
                 <motion.p
@@ -337,7 +403,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           >
             <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
               <span className="flex items-center gap-2">
-                <motion.div 
+                <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                 >
@@ -374,10 +440,10 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
             {[...Array(12)].map((_, i) => (
               <motion.div
                 key={i}
-                animate={{ 
+                animate={{
                   scaleY: [0.3, 1, 0.3],
                 }}
-                transition={{ 
+                transition={{
                   duration: 0.8,
                   repeat: Infinity,
                   delay: i * 0.1,

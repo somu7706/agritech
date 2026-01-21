@@ -1,0 +1,101 @@
+Commodity,Market,Date,Modal_Price,Demand_Level
+Rice,Hyderabad,2024-02-25,2624,Low
+Onion,Chennai,2024-05-11,2892,High
+Wheat,Kolkata,2024-08-20,801,Low
+Onion,Mumbai,2024-11-21,2154,High
+Rice,Chennai,2024-11-24,2442,Medium
+Rice,Kolkata,2024-12-17,1132,High
+Onion,Bangalore,2024-02-05,2329,Low
+Tomato,Bangalore,2024-03-07,1281,High
+Wheat,Bangalore,2024-03-21,1415,Low
+Onion,Mumbai,2024-04-10,2173,High
+Potato,Hyderabad,2024-04-20,1571,Medium
+Wheat,Kolkata,2024-12-06,2173,High
+Onion,Delhi NCR,2024-09-07,1011,Low
+Wheat,Kolkata,2024-02-06,2420,Low
+Potato,Delhi NCR,2024-09-14,970,Low
+Tomato,Delhi NCR,2024-09-15,1132,Medium
+Chili,Kolkata,2024-05-15,1939,Medium
+Rice,Chennai,2024-08-02,3170,Medium
+Onion,Hyderabad,2024-07-15,2981,Low
+Rice,Kolkata,2024-06-07,2148,High
+Tomato,Hyderabad,2024-03-21,1906,Low
+Tomato,Hyderabad,2024-11-14,2936,Low
+Tomato,Delhi NCR,2024-04-10,2817,Medium
+Wheat,Hyderabad,2024-07-16,2240,Medium
+Tomato,Hyderabad,2024-02-03,1606,High
+Chili,Bangalore,2024-04-26,3399,Low
+Potato,Delhi NCR,2024-05-20,1160,Medium
+Onion,Bangalore,2024-08-10,1985,Low
+Onion,Mumbai,2024-04-28,2396,Medium
+Tomato,Hyderabad,2024-06-18,1407,Medium
+Chili,Delhi NCR,2024-06-07,1529,Medium
+Onion,Bangalore,2024-03-16,2870,Medium
+Rice,Delhi NCR,2024-07-07,2578,Medium
+Tomato,Hyderabad,2024-09-26,3035,Medium
+Chili,Bangalore,2024-12-10,3278,High
+Onion,Bangalore,2024-10-28,1770,Medium
+Tomato,Mumbai,2024-06-21,2680,Medium
+Rice,Hyderabad,2024-02-12,2093,Low
+Potato,Chennai,2024-10-05,1013,Low
+Onion,Chennai,2024-04-12,1340,High
+Potato,Mumbai,2024-10-27,1884,Low
+Onion,Mumbai,2024-12-26,1768,High
+Tomato,Delhi NCR,2024-12-26,862,Medium
+Rice,Kolkata,2024-08-27,893,Low
+Chili,Kolkata,2024-09-16,2135,High
+Onion,Mumbai,2024-11-23,2989,Low
+Chili,Kolkata,2024-01-01,2067,Medium
+Tomato,Delhi NCR,2024-06-20,1759,Low
+Potato,Hyderabad,2024-12-26,926,High
+Onion,Mumbai,2024-01-19,3361,Low
+Potato,Bangalore,2024-10-17,1406,Low
+Tomato,Chennai,2024-11-23,2124,High
+Chili,Hyderabad,2024-09-09,1632,Low
+Potato,Chennai,2024-12-19,1814,Medium
+Wheat,Mumbai,2024-02-16,1890,High
+Rice,Chennai,2024-10-02,3434,Medium
+Wheat,Delhi NCR,2024-11-14,1189,High
+Onion,Mumbai,2024-11-21,3471,High
+Rice,Delhi NCR,2024-06-16,1297,High
+Tomato,Mumbai,2024-08-22,1092,Medium
+Wheat,Chennai,2024-05-16,989,Low
+Chili,Chennai,2024-10-07,1295,High
+Rice,Delhi NCR,2024-10-18,3218,High
+Potato,Chennai,2024-01-02,2376,Low
+Potato,Mumbai,2024-04-08,1055,High
+Wheat,Bangalore,2024-12-12,2763,High
+Tomato,Delhi NCR,2024-08-01,3057,Medium
+Potato,Bangalore,2024-06-02,1577,High
+Potato,Bangalore,2024-05-28,2338,High
+Chili,Mumbai,2024-07-26,2278,Medium
+Potato,Hyderabad,2024-01-11,894,Low
+Rice,Mumbai,2024-03-21,3496,Medium
+Onion,Chennai,2024-02-21,2438,High
+Potato,Kolkata,2024-04-13,2108,High
+Rice,Bangalore,2024-02-26,3361,Medium
+Potato,Kolkata,2024-10-01,2292,Medium
+Rice,Delhi NCR,2024-03-19,1281,High
+Rice,Kolkata,2024-02-01,3221,Low
+Rice,Delhi NCR,2024-09-06,923,Low
+Potato,Chennai,2024-06-03,2732,Medium
+Rice,Chennai,2024-09-06,1343,High
+Onion,Mumbai,2024-11-22,1476,Medium
+Potato,Bangalore,2024-11-06,1662,High
+Rice,Kolkata,2024-08-16,2879,Medium
+Onion,Bangalore,2024-10-01,2377,Low
+Onion,Bangalore,2024-02-23,2408,High
+Tomato,Bangalore,2024-04-20,1056,Low
+Chili,Delhi NCR,2024-02-23,1985,Medium
+Wheat,Delhi NCR,2024-12-04,2270,Medium
+Chili,Delhi NCR,2024-03-13,1655,Medium
+Tomato,Kolkata,2024-12-06,2530,Low
+Potato,Hyderabad,2024-12-20,1602,High
+Onion,Chennai,2024-07-05,3248,High
+Potato,Mumbai,2024-03-27,2291,High
+Wheat,Mumbai,2024-02-06,1816,High
+Potato,Chennai,2024-12-04,1086,High
+Chili,Chennai,2024-03-01,2502,Medium
+Tomato,Chennai,2024-10-21,1613,Medium
+Chili,Hyderabad,2024-12-24,2305,Low
+Rice,Kolkata,2024-06-25,2103,Low

@@ -20,6 +20,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import VoiceAgentOverlay from './VoiceAgentOverlay';
+import { SpeechRecognitionEvent } from '@/types/voice';
 
 interface Message {
     id: string;
@@ -43,6 +44,7 @@ export function AICopilot() {
     const [showVoiceList, setShowVoiceList] = useState(false);
     const [showVoiceOverlay, setShowVoiceOverlay] = useState(false);
     const scrollEndRef = useRef<HTMLDivElement>(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const recognitionRef = useRef<any>(null);
     const hasSpokenGreeting = useRef(false);
 
@@ -91,7 +93,30 @@ export function AICopilot() {
         }
     }, [isOpen, messages]);
 
+    // Listen for external analysis events
     useEffect(() => {
+        const handleAnalysisEvent = (e: CustomEvent) => {
+            const { regionName, analysisSummary } = e.detail;
+            setIsOpen(true);
+
+            const aiMsg: Message = {
+                id: Date.now().toString(),
+                text: `I've analyzed the supply chain for **${regionName}**. \n\n${analysisSummary} \n\nWould you like me to connect you with verified buyers in this region?`,
+                sender: 'bot',
+                timestamp: new Date(),
+                suggestions: ['Yes, connect me', 'Show price trends', 'Best delivery route']
+            };
+
+            setMessages(prev => [...prev, aiMsg]);
+            setTimeout(() => speakText(aiMsg.text), 500);
+        };
+
+        window.addEventListener('open-ai-analytics', handleAnalysisEvent as EventListener);
+        return () => window.removeEventListener('open-ai-analytics', handleAnalysisEvent as EventListener);
+    }, []);
+
+    useEffect(() => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
         if (SpeechRecognition) {
             recognitionRef.current = new SpeechRecognition();
@@ -99,7 +124,7 @@ export function AICopilot() {
             recognitionRef.current.interimResults = false;
             recognitionRef.current.lang = language === 'te' ? 'te-IN' : (language === 'hi' ? 'hi-IN' : 'en-IN');
 
-            recognitionRef.current.onresult = (event: any) => {
+            recognitionRef.current.onresult = (event: SpeechRecognitionEvent) => {
                 const transcript = event.results[0][0].transcript;
                 setInputText(transcript);
                 setIsListening(false);
@@ -167,7 +192,7 @@ export function AICopilot() {
         setIsTyping(true);
 
         try {
-            const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+            const API_URL = import.meta.env.VITE_API_URL || 'https://weak-baboons-sniff.loca.lt';
             const response = await fetch(`${API_URL}/api/ai/copilot/query`, {
                 method: 'POST',
                 headers: {
@@ -197,7 +222,15 @@ export function AICopilot() {
                     timestamp: new Date()
                 };
                 setMessages(prev => [...prev, botMsg]);
-                speakText(aiData.answer, aiData.language);
+
+                // Map backend full language name to TTS code
+                const langMap: Record<string, string> = {
+                    'telugu': 'te',
+                    'hindi': 'hi',
+                    'english': 'en'
+                };
+                const ttsLang = langMap[aiData.language?.toLowerCase()] || 'en';
+                speakText(aiData.answer, ttsLang);
             } else {
                 throw new Error(result.message || 'API Error');
             }

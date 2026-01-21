@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Bell,
@@ -43,6 +43,26 @@ export function Header({ onMenuToggle, isMenuOpen, isLoggedIn, onProfileClick }:
   const hasFarmerData = !!localStorage.getItem('farmerData');
 
   const unreadCount = notifications.filter(n => n.unread).length;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  useEffect(() => {
+    const handleAddNotification = (e: CustomEvent | Event) => {
+      const detail = (e as CustomEvent).detail;
+      const newNotification = {
+        id: Date.now().toString(),
+        title: detail.title,
+        message: detail.message,
+        time: 'Just now',
+        unread: true,
+        type: detail.type || 'info'
+      };
+
+      setNotifications(prev => [newNotification, ...prev]);
+    };
+
+    window.addEventListener('add-notification', handleAddNotification);
+    return () => window.removeEventListener('add-notification', handleAddNotification);
+  }, []);
 
   const markAllAsRead = () => {
     setNotifications(prev => prev.map(n => ({ ...n, unread: false })));

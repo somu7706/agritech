@@ -19,6 +19,7 @@ import { DemandSupply } from '@/components/market/DemandSupply';
 import { SplashScreen } from '@/components/splash/SplashScreen';
 import { AICopilot } from '@/components/ai/AICopilot';
 import { CropInsights } from '@/components/analytics/CropInsights';
+import { GovSchemes } from '@/components/schemes/GovSchemes';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { useEffect } from 'react';
@@ -53,6 +54,7 @@ const Index = () => {
       'guidance': 'guidance',
       'market': 'market',
       'demand': 'demand',
+      'schemes': 'schemes',
     };
     if (navMap[page]) {
       setActiveNav(navMap[page]);
@@ -103,6 +105,8 @@ const Index = () => {
         return <YieldPriceInfo />;
       case 'demand':
         return <DemandSupply />;
+      case 'schemes':
+        return <GovSchemes />;
       default:
         return <Dashboard onNavigate={setActiveNav} />;
     }
@@ -144,7 +148,7 @@ const Index = () => {
           {/* Mobile Bottom Navigation */}
           <MobileNav activeNav={activeNav} onNavChange={setActiveNav} isLoggedIn={isLoggedIn} />
 
-          {/* AI Farming Copilot */}{/* <AICopilot /> */}
+          {/* AI Farming Copilot */}<AICopilot />
         </div>
       )}
     </LanguageProvider>

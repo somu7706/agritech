@@ -4,6 +4,7 @@ import { Mic, MicOff, Volume2, X, MessageCircle, Waves, Sparkles } from 'lucide-
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
+import { SpeechRecognitionEvent, SpeechRecognitionErrorEvent } from '@/types/voice';
 
 interface VoiceAssistantProps {
   onNavigate: (page: string) => void;
@@ -133,6 +134,7 @@ export function VoiceAssistant({ onNavigate, autoGreet = true }: VoiceAssistantP
       return;
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
     const recognition = new SpeechRecognition();
 
@@ -146,17 +148,21 @@ export function VoiceAssistant({ onNavigate, autoGreet = true }: VoiceAssistantP
     };
 
     recognition.onresult = (event: any) => {
-      const transcript = event.results[0][0].transcript;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const speechEvent = event as SpeechRecognitionEvent;
+      const transcript = speechEvent.results[0][0].transcript;
       setCurrentMessage(transcript);
 
-      if (event.results[0].isFinal) {
+      if (speechEvent.results[0].isFinal) {
         setMessages(prev => [...prev, { text: transcript, isUser: true }]);
         processCommand(transcript);
       }
     };
 
     recognition.onerror = (event: any) => {
-      console.error('Speech recognition error:', event.error);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const errorEvent = event as SpeechRecognitionErrorEvent;
+      console.error('Speech recognition error:', errorEvent.error);
       setIsListening(false);
     };
 

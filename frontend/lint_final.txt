@@ -1,0 +1,50 @@
+﻿
+> vite_react_shadcn_ts@0.0.0 lint
+> eslint .
+
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ai\AICopilot.tsx
+   54:35  error    Unexpected any. Specify a different type                                                                            @typescript-eslint/no-explicit-any
+   91:8   warning  React Hook useEffect has a missing dependency: 'messages.length'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  121:8   warning  React Hook useEffect has a missing dependency: 'handleSend'. Either include it or remove the dependency array       react-hooks/exhaustive-deps
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ai\VoiceAgentOverlay.tsx
+   31:35  error    Unexpected any. Specify a different type                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+   87:22  warning  The ref value 'synthRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'synthRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+   89:8   warning  React Hook useEffect has missing dependencies: 'handleSendQuery', 'isActive', and 'isProcessing'. Either include them or remove the dependency array                                                                                                             react-hooks/exhaustive-deps
+  173:8   warning  React Hook useEffect has a missing dependency: 'startListening'. Either include it or remove the dependency array                                                                                                                                                react-hooks/exhaustive-deps
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ui\badge.tsx
+  29:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ui\button.tsx
+  47:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ui\form.tsx
+  129:10  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ui\navigation-menu.tsx
+  111:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ui\sidebar.tsx
+  636:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ui\sonner.tsx
+  27:19  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\ui\toggle.tsx
+  37:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\components\voice\VoiceAssistant.tsx
+  166:36  error    Unexpected any. Specify a different type                                                               @typescript-eslint/no-explicit-any
+  167:7   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  178:35  error    Unexpected any. Specify a different type                                                               @typescript-eslint/no-explicit-any
+  179:7   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\DELL\OneDrive\Desktop\p30\iit thirupathi\AgriTech_Web-main\frontend\src\contexts\LanguageContext.tsx
+   14:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  408:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+Γ£û 20 problems (4 errors, 16 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+

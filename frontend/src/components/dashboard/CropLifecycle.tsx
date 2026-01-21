@@ -7,13 +7,14 @@ import {
     Scissors,
     BadgeCheck,
     IndianRupee,
-    ArrowRight
+    ArrowRight,
+    LucideIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface TimelineStep {
     phase: string;
-    icon: any;
+    icon: LucideIcon;
     status: 'completed' | 'current' | 'upcoming';
     details: string;
     color: string;

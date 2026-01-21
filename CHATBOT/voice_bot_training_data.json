@@ -1,0 +1,69 @@
+{
+  "description": "Training Data and Patterns for Agri Assist Voice Chatbot",
+  "intents": [
+    {
+      "id": "schemes",
+      "description": "Government subsidies & loans",
+      "keywords": {
+        "english": ["scheme", "subsidy", "pm kisan", "rythu bandhu", "insurance", "loan", "waiver", "kcc", "credit card"],
+        "telugu": ["పథకం", "సబ్సిడీ", "రైతు బంధు", "బీమా", "రుణ", "మాఫీ", "సోలార్"],
+        "hindi": ["योजना", "सब्सिडी", "बीमा", "ऋण", "माफी", "क्रेडिट कार्ड", "सौर"]
+      },
+      "sample_responses": {
+        "english": "PM Kisan and Rythu Bandhu are active. Visit your local agriculture office.",
+        "hindi": "पीएम किसान और रायथु बंधु सक्रिय हैं। अपने स्थानीय कृषि कार्यालय में जाएँ।",
+        "telugu": "పిఎం కిసాన్ మరియు రైతు బంధు పథకాలు ఉన్నాయి. వ్యవసాయ అధికారిని కలవండి."
+      }
+    },
+    {
+      "id": "crop_practice",
+      "description": "Farming techniques",
+      "keywords": {
+        "english": ["sowing", "seed rate", "spacing", "intercropping", "organic", "yield", "rotation"],
+        "telugu": ["విత్తనం", "దూరం", "అంతర పంట", "సేంద్రీయ", "మల్చింగ్", "దిగుబడి"],
+        "hindi": ["बुवाई", "बीज", "जैविक", "उपज", "किस्म", "खेती"]
+      }
+    },
+    {
+      "id": "pest_control",
+      "description": "Disease & insect management",
+      "keywords": {
+        "english": ["worm", "borer", "beetle", "aphid", "rot", "wilt", "rust", "medicine", "pesticide"],
+        "telugu": ["పురుగు", "లద్ధె పురుగు", "దోమ", "తెగులు", "మందు", "నివారణ"],
+        "hindi": ["कीड़ा", "इल्ली", "रोग", "दवा", "कीटनाशक", "वायरस"]
+      }
+    },
+    {
+      "id": "market_economics",
+      "description": "Prices & selling",
+      "keywords": {
+        "english": ["msp", "export", "cold storage", "enam", "warehouse", "price"],
+        "telugu": ["మద్దతు ధర", "ఎగుమతి", "కోల్డ్ స్టోరేజ్", "వెల", "గిడ్డంగి"],
+        "hindi": ["एमएसपी", "निर्यात", "कोल्ड स्टोरेज", "बाजार", "गोदाम", "कीमत"]
+      }
+    },
+    {
+      "id": "weather_planning",
+      "description": "Weather risks",
+      "keywords": {
+        "english": ["monsoon", "cyclone", "frost", "water saving", "rain", "drought"],
+        "telugu": ["రుతుపవనాలు", "తుఫాను", "మంచు", "నీటి పొదుపు", "వర్షం", "కరువు"],
+        "hindi": ["मानसून", "चक्रवात", "बारिश", "सूखा", "मौसम"]
+      }
+    },
+    {
+      "id": "machinery",
+      "description": "Tools & Equipment",
+      "keywords": {
+        "english": ["tractor", "harvester", "drone", "sprayer", "rent", "cost"],
+        "telugu": ["ట్రాక్టర్", "హార్వెస్టర్", "డ్రోన్", "యంత్రం", "అద్దె"],
+        "hindi": ["ट्रैक्टर", "हार्वेस्टर", "ड्रोन", "मशीन", "किराया"]
+      }
+    }
+  ],
+  "fallback_response": {
+    "english": "I am sorry, I do not have info on that. Please ask about crops, prices, or schemes.",
+    "telugu": "క్షమించండి, దీని గురించి నాకు సమాచారం లేదు. దయచేసి పంటలు, ధరలు లేదా పథకాల గురించి అడగండి.",
+    "hindi": "क्षमा करें, मुझे इसकी जानकारी नहीं है। कृपया फसल, कीमत या योजनाओं के बारे में पूछें।"
+  }
+}

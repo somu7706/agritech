@@ -19,7 +19,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
-import { CROP_OPTIONS, CropType } from '@/types/agri';
+import { CROP_OPTIONS, CropType, FarmerData } from '@/types/agri';
 import { toast } from 'sonner';
 import { AP_DISTRICTS, TELANGANA_DISTRICTS } from '@/lib/mockData';
 
@@ -27,25 +27,6 @@ interface FarmerRegistrationProps {
   onComplete?: () => void;
 }
 
-interface FarmerData {
-  farmerId: string;
-  name: string;
-  phone: string;
-  village: string;
-  mandal: string;
-  district: string;
-  state: 'Andhra Pradesh' | 'Telangana' | '';
-  pincode: string;
-  cropType: CropType;
-  cropQuantity: string;
-  landSize: string;
-  location?: {
-    lat: number;
-    lng: number;
-    accuracy: number;
-    capturedAt: string;
-  };
-}
 
 export function FarmerRegistration({ onComplete }: FarmerRegistrationProps) {
   const { t } = useLanguage();
@@ -66,7 +47,7 @@ export function FarmerRegistration({ onComplete }: FarmerRegistrationProps) {
     landSize: ''
   });
 
-  const updateField = (field: keyof FarmerData, value: any) => {
+  const updateField = (field: keyof FarmerData, value: FarmerData[keyof FarmerData]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -165,7 +146,7 @@ export function FarmerRegistration({ onComplete }: FarmerRegistrationProps) {
     // Store in registeredFarmers list for persistence across sessions
     const registeredFarmers = JSON.parse(localStorage.getItem('registeredFarmers') || '[]');
     // Avoid duplicates if same phone is used (though basic mock)
-    const existingIndex = registeredFarmers.findIndex((f: any) => f.phone === finalData.phone);
+    const existingIndex = registeredFarmers.findIndex((f: FarmerData) => f.phone === finalData.phone);
     let updatedFarmers;
     if (existingIndex >= 0) {
       updatedFarmers = [...registeredFarmers];

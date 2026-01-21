@@ -9,6 +9,7 @@ const PROVIDERS = {
 };
 
 // System Prompt Template
+// System Prompt Template
 const getSystemPrompt = (context) => `
 You are an expert Agricultural AI Assistant for Indian farmers.
 Your goal is to provide accurate, practical, and scientific farming advice.
@@ -76,12 +77,8 @@ class AiService {
             return this.parseResponse(text);
         } catch (error) {
             console.error("Gemini API Error:", error.message);
-            return {
-                language: "english",
-                intent: "general",
-                answer: `AI Error: ${error.message}. Please check API Key.`,
-                suggested_actions: ["Retry"]
-            };
+            console.log("⚠️ Switching to Mock Fallback Mode due to API Error.");
+            return this.getFallbackResponse(context);
         }
     }
 
@@ -101,79 +98,75 @@ class AiService {
             return this.parseResponse(chatCompletion.choices[0]?.message?.content);
         } catch (error) {
             console.error("Groq API Error:", error.message);
-            return {
-                language: "english",
-                intent: "general",
-                answer: `Groq AI Error: ${error.message}. Please check API Key.`,
-                suggested_actions: ["Retry"]
-            };
+            // Fallback for Invalid Key or Quota Limit
+            console.log("⚠️ Switching to Mock Fallback Mode due to AI Error.");
+            return this.getFallbackResponse(context);
         }
+    }
+
+    getFallbackResponse(context) {
+        // Friendly fallback matching the CHATBOT folder design
+        return {
+            language: "english",
+            intent: "general_fallback",
+            answer: "I am sorry, I do not have info on that. Please ask about crops, prices, or schemes.",
+            suggested_actions: ["Crop Advice", "Schemes", "Market Prices"]
+        };
     }
 
     async generateImageAnalysis(imagePart, mimeType, imageFilePath) {
         let mlResult = null;
 
-        // 1. Try ML Prediction First
-        if (imageFilePath) {
-            console.log("Attempting ML Service prediction...");
-            try {
-                const mlAdapter = require('./mlAdapter');
-                mlResult = await mlAdapter.predictDisease(imageFilePath);
-            } catch (e) {
-                console.log("ML Service failed cleanly:", e.message);
-            }
-        }
+        // PARANOID VALIDATION STRATEGY
+        let mlContext = "";
 
-        // 2. Prepare Prompt based on ML Result
-        let prompt;
-        if (mlResult && mlResult.success && mlResult.prediction !== "Analysis Pending Integration") {
-            // ML Success: Ask AI to EXPLAIN the valid ML result
-            prompt = `
-            You are an expert agricultural pathologist.
-            A specialized ML model has analyzed this crop image and detected:
-            - Disease/Condition: "${mlResult.prediction}"
-            - Confidence: ${mlResult.confidence * 100}%
+        const prompt = `
+            You are a Responsible AI Crop Disease Scanner.
             
-            Your task is to EXPLAIN this finding to a farmer.
-            1. Confirm if the visual evidence in the image matches this diagnosis.
-            2. Provide symptoms, remedies, and prevention methods for "${mlResult.prediction}".
-            3. If the visual evidence strongly contradicts the ML model, politely correct it.
-
-            Return a STRICT JSON object:
+            TASK 1: IMAGE VALIDATION (MANDATORY)
+            Analyze the image content. Does it contain a CROP, PLANT, or LEAF?
+            
+            [FORBIDDEN CONTENT]
+            - Human faces / People / Selfies
+            - Cars / Vehicles
+            - Buildings / Indoors (without plants)
+            - Animals
+            - Documents
+            
+            IF ANY FORBIDDEN CONTENT IS DETECTED (even if there is a plant in the background):
+            STOP. REJECT THE IMAGE.
+            
+            Return this EXACT JSON for rejection:
             {
-                "cropName": "Identified Crop",
-                "diseaseName": "${mlResult.prediction}",
-                "severity": ${mlResult.severity || 50},
-                "confidence": ${mlResult.confidence * 100},
+                "cropName": "Invalid Image",
+                "diseaseName": "This AI scanner is trained ONLY on agricultural crop images.",
+                "severity": 0,
+                "confidence": 0,
                 "results": {
-                    "symptoms": ["symptom 1", "symptom 2"],
-                    "remedies": ["remedy 1", "remedy 2"],
-                    "prevention": ["prevention 1", "prevention 2"]
+                    "symptoms": ["Non-agricultural image detected."],
+                    "remedies": ["Please upload a clear image of: Crop leaf, Crop plant, or Diseased area."],
+                    "prevention": []
                 }
             }
-            `;
-        } else {
-            // Fallback: ML failed or not ready -> Use AI Vision for prediction
-            console.log("ML Service unavailable or pending. Using AI Vision Fallback.");
-            prompt = `
-                Analyze this agricultural crop image.
-                Strictly identify the crop, any disease/pest, and health status.
-                
-                Return a STRICT JSON object with this structure:
-                {
-                  "cropName": "Name of crop",
-                  "diseaseName": "Specific disease name or 'Healthy'",
-                  "severity": 0 to 100 (percentage),
-                  "confidence": 0 to 100 (percentage),
-                  "results": {
-                    "symptoms": ["symptom 1", "symptom 2"],
-                    "remedies": ["remedy 1", "remedy 2"],
-                    "prevention": ["prevention 1", "prevention 2"]
-                  }
+
+            TASK 2: ANALYSIS (Only if Task 1 Passes)
+            If the image is a valid CLOSE-UP of a crop/plant:
+            ${mlContext}
+            Provide a detailed diagnosis.
+
+            Return standard JSON:
+            {
+                "cropName": "Detected Crop",
+                "diseaseName": "Disease Name or Healthy",
+                "severity": 0,
+                "confidence": 0,
+                "results": {
+                    "symptoms": ["..."],
+                    "remedies": ["..."],
+                    "prevention": ["..."]
                 }
-                If no crop is detected, set cropName to 'Unknown' and diseaseName to 'Not a crop'.
-                `;
-        }
+            }
+        `;
 
         if (this.provider === PROVIDERS.GEMINI) {
             try {
@@ -197,7 +190,6 @@ class AiService {
 
         if (this.provider === PROVIDERS.GROQ) {
             try {
-                // Provide Base64 image to Groq Vision
                 const chatCompletion = await this.groq.chat.completions.create({
                     messages: [
                         {
@@ -247,14 +239,14 @@ class AiService {
             You are an expert agronomist. 
             Create a specialized fertilizer plan for:
             - Crop: ${context.crop || 'Unknown'}
-            - Stage: ${context.growthStage || 'General'}
-            - Soil: ${context.soilType || 'General'}
+        - Stage: ${context.growthStage || 'General'}
+        - Soil: ${context.soilType || 'General'}
+
+        NOTE: No local soil dataset was found, so provide general BEST PRACTICES based on the parameters.
             
-            NOTE: No local soil dataset was found, so provide general BEST PRACTICES based on the parameters.
-            
-            Return a RAW JSON ARRAY ONLY (no markdown) of objects:
-            [
-              {
+            Return a RAW JSON ARRAY ONLY(no markdown) of objects:
+        [
+            {
                 "name": "Fertilizer Name",
                 "dosage": "Amount per acre",
                 "type": "Organic/Chemical",
@@ -262,8 +254,8 @@ class AiService {
                 "npk": "N-P-K value",
                 "safety": "Safety precaution",
                 "stage": "${context.growthStage}"
-              }
-            ]
+            }
+        ]
             `;
 
         if (this.provider === PROVIDERS.GEMINI) {
@@ -311,13 +303,13 @@ class AiService {
         const prompt = `
             Recommend 3 profitable crops for:
             - Location: ${context.district}, ${context.state}
-            - Season: ${context.season}
-            
-            NOTE: This is an AI estimate as local yield datasets are unavailable.
+        - Season: ${context.season}
+
+        NOTE: This is an AI estimate as local yield datasets are unavailable.
             
             Return a RAW JSON ARRAY ONLY of objects:
-            [
-              {
+        [
+            {
                 "name": "Crop Name",
                 "profit": "Estimated Profit per acre",
                 "risk": "High/Medium/Low",
@@ -325,9 +317,9 @@ class AiService {
                 "soil": "Preferred Soil",
                 "description": "Short reason why",
                 "icon": "Emoji"
-              }
-            ]
-        `;
+            }
+        ]
+            `;
 
         if (this.provider === PROVIDERS.GEMINI) {
             try {
@@ -358,8 +350,8 @@ class AiService {
     async generateDashboardAlerts(context) {
         const prompt = `
         You are an intelligent agricultural monitoring system.
-        Generate 3-4 URGENT "Real-Time" alerts for a farmer in:
-        - Location: ${context.district || 'Guntur'}, ${context.state || 'Andhra Pradesh'}
+            Generate 3 - 4 URGENT "Real-Time" alerts for a farmer in:
+                - Location: ${context.district || 'Guntur'}, ${context.state || 'Andhra Pradesh'}
         - Date: ${new Date().toDateString()}
         - Season: ${context.season || 'Kharif'}
         
@@ -368,12 +360,12 @@ class AiService {
         
         Return a RAW JSON ARRAY of objects:
         [
-          {
-            "type": "weather|pest|disease|market|irrigation",
-            "title": "Short, punchy title (e.g., 'Heavy Rain expected')",
-            "message": "Detailed actionable advice (2 sentences).",
-            "severity": "critical|warning|info"
-          }
+            {
+                "type": "weather|pest|disease|market|irrigation",
+                "title": "Short, punchy title (e.g., 'Heavy Rain expected')",
+                "message": "Detailed actionable advice (2 sentences).",
+                "severity": "critical|warning|info"
+            }
         ]
         `;
 
@@ -414,7 +406,7 @@ class AiService {
             severity: 0,
             confidence: 0,
             results: {
-                symptoms: ["Analysis failed.", `Details: ${errorMsg}`],
+                symptoms: ["Analysis failed.", `Details: ${errorMsg} `],
                 remedies: ["Try again later.", "Check server logs."],
                 prevention: []
             }

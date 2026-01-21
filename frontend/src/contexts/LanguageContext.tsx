@@ -28,6 +28,7 @@ export const translations: Translations = {
   'nav.market': { en: 'Market Insights', te: 'మార్కెట్ అంతర్దృష్టులు', hi: 'బాజార్ అంతర్దృష్టి' },
   'nav.demand': { en: 'Demand & Supply', te: 'డిమాండ్ & సప్లై', hi: 'మాంగ్ ఔర్ ఆపూర్తి' },
   'nav.insights': { en: 'Regional Insights', te: 'ప్రాంతీయ అంతర్దృష్టులు', hi: 'క్షేత్రీయ అంతర్దృష్టి' },
+  'nav.schemes': { en: 'Govt Schemes', te: 'ప్రభుత్వ పథకాలు', hi: 'सरकारी योजनाएं' },
   'nav.profiles': { en: 'Farmer Profiles', te: 'రైతు ప్రొఫైల్స్', hi: 'కిసాన్ ప్రొఫైల్' },
   'nav.farmHealth': { en: 'Farm Health', te: 'వ్యవసాయ ఆరోగ్యం', hi: 'ఖేత్ కా స్వాస్థ్య' },
 

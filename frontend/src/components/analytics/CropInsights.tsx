@@ -47,7 +47,7 @@ export function CropInsights() {
         return GET_INSIGHTS(state, district, season);
     }, [state, district, season]);
 
-    const CustomTooltip = ({ active, payload, isCurrency }: any) => {
+    const CustomTooltip = ({ active, payload, isCurrency }: { active?: boolean; payload?: { name: string; value: number }[]; isCurrency?: boolean }) => {
         if (active && payload && payload.length) {
             return (
                 <div className="bg-card/95 border border-primary/20 p-3 rounded-lg shadow-2xl backdrop-blur-md">

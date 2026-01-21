@@ -1,0 +1,216 @@
+{
+    "crops": [
+        {
+            "id": "rice",
+            "keywords": {
+                "en": [
+                    "rice",
+                    "paddy"
+                ],
+                "te": [
+                    "వరి",
+                    "ధాన్యం"
+                ],
+                "hi": [
+                    "धान",
+                    "चावल"
+                ]
+            },
+            "response": {
+                "en": "🌾 Crop: Rice\n🧪 Fertilizer: Urea 45–50 kg/acre\n📏 Dosage: 45–50 kg/acre\n⏱️ Timing: Tillering stage (soil must have moisture)\nℹ️ Explanation: Nitrogen boost for healthy tillers.\n⚠️ Safety Tip: Broadcasting uniformly.",
+                "te": "🌾 పంట: వరి\n🧪 ఎరువు: యూరియా 45–50 కిలోలు/ఎకరం\n📏 మోతాదు: 45–50 కిలోలు\n⏱️ సమయం: పిలకల దశ (తేమ ఉన్నప్పుడు)\nℹ️ వివరణ: మొక్కల ఎదుగుదలకు నైట్రోజన్ అవసరం.\n⚠️ భద్రత: ఏకరీతిగా చల్లాలి.",
+                "hi": "🌾 फसल: धान\n🧪 उर्वरक: यूरिया 45–50 किलो/एकड़\n📏 खुराक: 45–50 किलो\n⏱️ समय: टिलरिंग अवस्था (नमी आवश्यक)\nℹ️ व्याख्या: स्वस्थ टिलर के लिए नाइट्रोजन।\n⚠️ सुरक्षा टिप: समान रूप से छिड़काव करें।"
+            }
+        },
+        {
+            "id": "maize",
+            "keywords": {
+                "en": [
+                    "maize",
+                    "corn"
+                ],
+                "te": [
+                    "మక్క",
+                    "మొక్కజొన్న"
+                ],
+                "hi": [
+                    "मक्का",
+                    "कॉर्न"
+                ]
+            },
+            "response": {
+                "en": "🌾 Crop: Maize\n🧪 Fertilizer: NPK (120:60:40)\n📏 Dosage: 120:60:40 kg/ha\n⏱️ Timing: 3 split doses\nℹ️ Explanation: Balanced nutrition for high yield.\n⚠️ Safety Tip: Avoid over-application of Nitrogen.",
+                "te": "🌾 పంట: మక్క\n🧪 ఎరువు: NPK (120:60:40)\n📏 మోతాదు: 120:60:40 కిలోలు/హెక్టారు\n⏱️ సమయం: 3 దశల్లో ఇవ్వాలి\nℹ️ వివరణ: అధిక దిగుబడి కోసం సమతుల్య పోషణ.\n⚠️ భద్రత: నైట్రోజన్ మోతాదు మించకండి.",
+                "hi": "🌾 फसल: मक्का\n🧪 उर्वरक: NPK (120:60:40)\n📏 खुराक: 120:60:40 किग्रा/हेक्टेयर\n⏱️ समय: 3 भागों में\nℹ️ व्याख्या: उच्च उपज के लिए संतुलित पोषण।\n⚠️ सुरक्षा टिप: नाइट्रोजन की अधिकता से बचें।"
+            }
+        },
+        {
+            "id": "sugarcane",
+            "keywords": {
+                "en": [
+                    "sugarcane",
+                    "sugar cane"
+                ],
+                "te": [
+                    "చెరకు"
+                ],
+                "hi": [
+                    "गन्ना"
+                ]
+            },
+            "response": {
+                "en": "🌾 Crop: Sugarcane\n🧪 Fertilizer: Urea 150 kg, DAP 50 kg, Potash 50 kg/acre\n📏 Dosage: High Nitrogen requirement\n⏱️ Timing: Planting and 90 days after planting\nℹ️ Explanation: Helps in cane weight and sugar content.\n⚠️ Safety Tip: Use drip irrigation if possible for better efficiency.",
+                "te": "🌾 పంట: చెరకు\n🧪 ఎరువు: యూరియా 150 కిలోలు, DAP 50 కిలోలు, పొటాష్ 50 కిలోలు/ఎకరం\n📏 మోతాదు: నైట్రోజన్ ఎక్కువ అవసరం\n⏱️ సమయం: నాటినప్పుడు మరియు 90 రోజుల తర్వాత\nℹ️ వివరణ: చెరకు బరువు మరియు పంచదార శాతం పెంచుతుంది.\n⚠️ భద్రత: వీలైతే డ్రిప్ ఇరిగేషన్ వాడండి.",
+                "hi": "🌾 फसल: गन्ना\n🧪 उर्वरक: यूरिया 150 किलो, डीएपी 50 किलो, पोटाश 50 किलो/एकड़\n📏 खुराक: अधिक नाइट्रोजन की आवश्यकता\n⏱️ समय: बुवाई के समय और 90 दिन बाद\nℹ️ व्याख्या: गन्ने के वजन और चीनी की मात्रा में मदद करता है।\n⚠️ सुरक्षा टिप: बेहतर दक्षता के लिए ड्रिप सिंचाई का उपयोग करें।"
+            }
+        },
+        {
+            "id": "cotton",
+            "keywords": {
+                "en": [
+                    "cotton"
+                ],
+                "te": [
+                    "పత్తి"
+                ],
+                "hi": [
+                    "कपास",
+                    "रुई"
+                ]
+            },
+            "response": {
+                "en": "🌾 Crop: Cotton\n🧪 Fertilizer: NPK (60:30:30) kg/acre\n📏 Dosage: Balanced NPK\n⏱️ Timing: Square formation stage\nℹ️ Explanation: Prevents boll shedding and improves fiber quality.\n⚠️ Safety Tip: Watch for sucking pests during high Nitrogen use.",
+                "te": "🌾 పంట: పత్తి\n🧪 ఎరువు: NPK (60:30:30) కిలోలు/ఎకరం\n📏 మోతాదు: సమతుల్య ఎరువులు\n⏱️ సమయం: పూత దశలో\nℹ️ వివరణ: కాయ రాలకుండా నిరోధిస్తుంది మరియు దూది నాణ్యతను పెంచుతుంది.\n⚠️ భద్రత: నైట్రోజన్ వాడినప్పుడు పురుగుల ఉధృతిని గమనించండి.",
+                "hi": "🌾 फसल: कपास\n🧪 उर्वरक: NPK (60:30:30) किलो/एकड़\n📏 खुराक: संतुलित एनपीके\n⏱️ समय: कली बनते समय\nℹ️ व्याख्या: बॉल्स को गिरने से रोकता है और फाइबर की गुणवत्ता में सुधार करता है।\n⚠️ सुरक्षा टिप: नाइट्रोजन के अधिक उपयोग के दौरान कीड़ों पर नज़र रखें।"
+            }
+        }
+    ],
+    "nutrients": [
+        {
+            "id": "npk",
+            "keywords": {
+                "en": [
+                    "npk",
+                    "nitrogen",
+                    "phosphorus",
+                    "potassium"
+                ],
+                "te": [
+                    "NPK",
+                    "నైట్రోజన్",
+                    "ఫాస్పరస్",
+                    "పొటాషియం"
+                ],
+                "hi": [
+                    "एनपीके",
+                    "नाइट्रोजन",
+                    "फास्फोरस",
+                    "पोटेशियम"
+                ]
+            },
+            "response": {
+                "en": "🧪 NPK (Nitrogen, Phosphorus, Potassium):\n- 🌾 Nitrogen: Growth and green color.\n- 🍎 Phosphorus: Root and flower development.\n- 💪 Potassium: Disease resistance and fruit quality.\n📏 Usage: Based on soil test results (Typical: 120:60:40).",
+                "te": "🧪 NPK (నైట్రోజన్, ఫాస్పరస్, పొటాషియం):\n- 🌾 నైట్రోజన్: పెరుగుదల మరియు ఆకుపచ్చ రంగు.\n- 🍎 ఫాస్పరస్: వేర్లు మరియు పుష్ప దశ అభివృద్ధి.\n- 💪 పొటాషియం: రోగ నిరోధక శక్తి మరియు నాణ్యత.\n📏 వాడుక: మట్టి పరీక్ష ఆధారంగా (సాధారణంగా: 120:60:40).",
+                "hi": "🧪 NPK (नाइट्रोजन, फास्फोरस, पोटेशियम):\n- 🌾 नाइट्रोजन: वृद्धि और हरा रंग।\n- 🍎 फास्फोरस: जड़ और फूलों का विकास।\n- 💪 पोटेशियम: रोग प्रतिरोध क्षमता और गुणवत्ता।\n📏 उपयोग: मिट्टी परीक्षण के आधार पर (सामान्य: 120:60:40)।"
+            }
+        }
+    ],
+    "navigation": [
+        {
+            "id": "crop_scanner",
+            "keywords": {
+                "en": [
+                    "scan",
+                    "scanner",
+                    "disease",
+                    "photo",
+                    "camera",
+                    "identify"
+                ],
+                "te": [
+                    "స్కానర్",
+                    "జబ్బు",
+                    "ఫోటో",
+                    "కెమెరా",
+                    "గుర్తించు"
+                ],
+                "hi": [
+                    "स्कैनर",
+                    "रोग",
+                    "फोटो",
+                    "कैमरा",
+                    "पहचान"
+                ]
+            },
+            "response": {
+                "en": "I can help you analyze crop health! Click below to open the Crop Scanner and upload a photo of your plant.",
+                "te": "పంట ఆరోగ్యాన్ని విశ్లేషించడంలో నేను మీకు సహాయం చేయగలను! క్రాప్ స్కానర్‌ని తెరవడానికి మరియు మీ మొక్క ఫోటోను అప్‌లోడ్ చేయడానికి క్రింద క్లిక్ చేయండి.",
+                "hi": "मैं फसल के स्वास्थ्य का विश्लेषण करने में आपकी मदद कर सकता हूँ! क्रॉप स्कैनर खोलने और अपने पौधे की फोटो अपलोड करने के लिए नीचे क्लिक करें।"
+            },
+            "navigate_to": "/crop-scanner"
+        },
+        {
+            "id": "weather",
+            "keywords": {
+                "en": [
+                    "weather",
+                    "rain",
+                    "temperature",
+                    "forecast",
+                    "climate"
+                ],
+                "te": [
+                    "వాతావరణం",
+                    "వర్షం",
+                    "ఉష్ణోగ్రత",
+                    "సూచన"
+                ],
+                "hi": [
+                    "मौसम",
+                    "बारिश",
+                    "तापमान",
+                    "पूर्वानुमान"
+                ]
+            },
+            "response": {
+                "en": "Checking the weather is vital for fertilizer application. You can view the local weather forecast here.",
+                "te": "ఎరువులు వేయడానికి వాతావరణాన్ని తనిఖీ చేయడం చాలా ముఖ్యం. మీరు ఇక్కడ స్థానిక వాతావరణ సూచనను చూడవచ్చు.",
+                "hi": "उर्वरक डालने के लिए मौसम की जांच करना महत्वपूर्ण है। आप यहां स्थानीय मौसम का पूर्वानुमान देख सकते हैं।"
+            },
+            "navigate_to": "/weather"
+        },
+        {
+            "id": "market",
+            "keywords": {
+                "en": [
+                    "price",
+                    "market",
+                    "sell",
+                    "cost",
+                    "mandi",
+                    "rate"
+                ],
+                "te": [
+                    "ధర",
+                    "మార్కెట్",
+                    "అమ్మకం",
+                    "ఖరీదు",
+                    "మండి"
+                ],
+                "hi": [
+                    "कीमत",
+                    "बाजार",
+                    "कीमत",
+                    "मंडी",
+                    "भाव"
+                ]
+            },
+            "response": {
+                "en": "Stay updated with latest market prices to plan your sales. Visit our Market Insights section.",
+                "te": "మీ విక్రయాలను ప్లాన్ చేయడానికి తాజా మార్కెట్ ధరలతో అప్‌డేట్‌గా ఉండండి. మా మార్కెట్ అంతర్దృష్టుల విభాగాన్ని సందర్శించండి.",
+                "hi": "अपनी बिक्री की योजना बनाने के लिए नवीनतम बाजार मूल्यों के साथ अपडेट रहें। हमारे बाजार अंतर्दृष्टि अनुभाग पर जाएँ।"
+            },
+            "navigate_to": "/market"
+        }
+    ]
+}

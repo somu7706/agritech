@@ -94,7 +94,8 @@ export function CropRecommendations() {
         const fetchRecs = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const response = await fetch('http://localhost:5000/api/ai/copilot/recommend-crops', {
+                const API_URL = import.meta.env.VITE_API_URL || 'https://weak-baboons-sniff.loca.lt';
+                const response = await fetch(`${API_URL}/api/ai/copilot/recommend-crops`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

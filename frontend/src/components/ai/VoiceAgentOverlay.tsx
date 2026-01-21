@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+
 import { X, Mic, MicOff, PhoneOff, Activity, Volume2, Bot, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { SpeechRecognitionEvent, SpeechRecognitionErrorEvent } from '@/types/voice';
 
 interface VoiceAgentOverlayProps {
     onClose: () => void;
@@ -13,11 +16,14 @@ const VoiceAgentOverlay: React.FC<VoiceAgentOverlayProps> = ({ onClose }) => {
     const [response, setResponse] = useState('');
     const [isProcessing, setIsProcessing] = useState(false);
 
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const recognitionRef = useRef<any>(null);
     const synthRef = useRef<SpeechSynthesis>(window.speechSynthesis);
 
     useEffect(() => {
         // Initialize Speech Recognition
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
         if (SpeechRecognition) {
@@ -31,9 +37,9 @@ const VoiceAgentOverlay: React.FC<VoiceAgentOverlayProps> = ({ onClose }) => {
                 setIsActive(true);
             };
 
-            recognition.onresult = (event: any) => {
+            recognition.onresult = (event: SpeechRecognitionEvent) => {
                 let interimTranscript = '';
-                for (let i = event.resultIndex; i < event.results.length; i++) {
+                for (let i = event.resultIndex || 0; i < event.results.length; i++) {
                     const transcript = event.results[i][0].transcript;
                     if (event.results[i].isFinal) {
                         setTranscription(transcript);
@@ -45,12 +51,13 @@ const VoiceAgentOverlay: React.FC<VoiceAgentOverlayProps> = ({ onClose }) => {
                 }
             };
 
-            recognition.onerror = (event: any) => {
+            recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
                 console.error("Speech Error:", event.error);
                 if (event.error === 'no-speech') {
                     setStatus('No speech detected. Try again.');
                 } else {
                     setStatus(`Error: ${event.error}`);
+                    toast.error(`Voice Error: ${event.error}`);
                 }
             };
 
@@ -64,6 +71,7 @@ const VoiceAgentOverlay: React.FC<VoiceAgentOverlayProps> = ({ onClose }) => {
             recognitionRef.current = recognition;
         } else {
             setStatus("Browser doesn't support Speech Recognition.");
+            toast.error("Your browser doesn't support Speech Recognition.");
         }
 
         return () => {
@@ -92,15 +100,22 @@ const VoiceAgentOverlay: React.FC<VoiceAgentOverlayProps> = ({ onClose }) => {
         }
     };
 
-    const speakResponse = (text: string) => {
+    const speakResponse = (text: string, lang: string = 'en') => {
         if (!text) return;
 
         // Strip specialized chars/markdown from text for cleaner speech
         const cleanText = text.replace(/[*#]/g, '');
 
         const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = lang === 'telugu' ? 'te-IN' : (lang === 'hindi' ? 'hi-IN' : 'en-US');
         utterance.rate = 1.0;
         utterance.pitch = 1.0;
+
+        // Voice selection attempt
+        const voices = window.speechSynthesis.getVoices();
+        const voice = voices.find(v => v.lang.includes(utterance.lang)) || voices[0];
+        if (voice) utterance.voice = voice;
+
         utterance.onstart = () => setStatus('Speaking...');
         utterance.onend = () => {
             setStatus('Ready');
@@ -118,7 +133,8 @@ const VoiceAgentOverlay: React.FC<VoiceAgentOverlayProps> = ({ onClose }) => {
         recognitionRef.current.stop(); // Stop listening while processing
 
         try {
-            const res = await fetch('http://localhost:5000/api/ai/copilot/query', {
+            const API_URL = import.meta.env.VITE_API_URL || 'https://weak-baboons-sniff.loca.lt';
+            const res = await fetch(`${API_URL}/api/ai/copilot/query`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -133,8 +149,9 @@ const VoiceAgentOverlay: React.FC<VoiceAgentOverlayProps> = ({ onClose }) => {
             const data = await res.json();
             if (data.success && data.data) {
                 const aiAnswer = data.data.answer;
+                const aiLang = data.data.language || 'english';
                 setResponse(aiAnswer);
-                speakResponse(aiAnswer);
+                speakResponse(aiAnswer, aiLang);
             } else {
                 setStatus('Failed to get response.');
                 setIsProcessing(false);

@@ -84,7 +84,7 @@ export interface FarmStats {
   waterSaved: number;
 }
 
-export type CropType = 
+export type CropType =
   | 'rice'
   | 'wheat'
   | 'tomato'
@@ -108,7 +108,35 @@ export const CROP_OPTIONS: { value: CropType; label: string; icon: string }[] = 
   { value: 'sugarcane', label: 'Sugarcane', icon: '🎋' },
   { value: 'chili', label: 'Chili', icon: '🌶️' },
   { value: 'onion', label: 'Onion', icon: '🧅' },
-  { value: 'groundnut', label: 'Groundnut', icon: '🥜' },
   { value: 'soybean', label: 'Soybean', icon: '🫘' },
   { value: 'other', label: 'Other', icon: '🌱' },
 ];
+
+export interface FarmerData {
+  farmerId: string;
+  name: string;
+  phone: string;
+  village: string;
+  mandal: string;
+  district: string;
+  state: 'Andhra Pradesh' | 'Telangana' | '';
+  pincode: string;
+  cropType: CropType;
+  cropQuantity: string;
+  landSize: string;
+  location?: {
+    lat: number;
+    lng: number;
+    accuracy: number;
+    capturedAt: string;
+  };
+}
+
+export interface FertilizerRecommendation {
+  name: string;
+  npk: string;
+  type: string;
+  dosage: string;
+  timing: string;
+  safety: string;
+}

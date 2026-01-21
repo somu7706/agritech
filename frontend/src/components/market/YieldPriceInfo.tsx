@@ -564,7 +564,7 @@ export function YieldPriceInfo() {
                     <Tooltip
                       cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 2 }}
                       contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '12px', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.5)', padding: '12px' }}
-                      formatter={(v: any) => [`₹${v.toLocaleString()}`, t('market.currentPrice')]}
+                      formatter={(v: number) => [`₹${v.toLocaleString()}`, t('market.currentPrice')]}
                     />
                     <Area type="monotone" dataKey="price" stroke="hsl(var(--primary))" fill="url(#priceGradient)" strokeWidth={4} animationDuration={2000} />
                   </AreaChart>
@@ -606,7 +606,7 @@ export function YieldPriceInfo() {
                     <Tooltip
                       cursor={{ fill: 'rgba(16, 185, 129, 0.05)' }}
                       contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '12px', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.5)', padding: '12px' }}
-                      formatter={(v: any) => [`${v} quintals`, t('market.avgYield')]}
+                      formatter={(v: number) => [`${v} quintals`, t('market.avgYield')]}
                     />
                     <Bar dataKey="yield" fill="url(#yieldGradient)" radius={[8, 8, 0, 0]} barSize={40} animationDuration={2000} />
                   </BarChart>

@@ -186,6 +186,6 @@ export function WhatIfSimulator({ isOpen, onClose, currentCrop }: WhatIfSimulato
     );
 }
 
-function cn(...classes: any[]) {
+function cn(...classes: (string | undefined | null | boolean)[]) {
     return classes.filter(Boolean).join(' ');
 }

@@ -11,13 +11,14 @@ import {
   BookOpen,
   TrendingUp,
   BarChart3,
-  Users
+  Users,
+  Landmark
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-export type NavItem = 'dashboard' | 'disease' | 'irrigation' | 'weather' | 'fertilizer' | 'register' | 'insights' | 'guidance' | 'market' | 'demand' | 'login' | 'profile';
+export type NavItem = 'dashboard' | 'disease' | 'irrigation' | 'weather' | 'fertilizer' | 'register' | 'insights' | 'guidance' | 'market' | 'demand' | 'schemes' | 'login' | 'profile';
 
 interface NavigationProps {
   activeNav: NavItem;
@@ -30,13 +31,14 @@ interface NavigationProps {
 const navItems = [
   { id: 'dashboard' as const, labelKey: 'nav.dashboard', icon: LayoutDashboard, color: 'text-primary' },
   { id: 'disease' as const, labelKey: 'nav.cropScanner', icon: Scan, color: 'text-agri-leaf' },
-  { id: 'guidance' as const, labelKey: 'nav.guidance', icon: BookOpen, color: 'text-warning' },
-  { id: 'irrigation' as const, labelKey: 'nav.irrigation', icon: Droplets, color: 'text-agri-water' },
+  { id: 'schemes' as const, labelKey: 'nav.schemes', icon: Landmark, color: 'text-orange-500' },
   { id: 'weather' as const, labelKey: 'nav.weather', icon: Cloud, color: 'text-agri-sky' },
-  { id: 'fertilizer' as const, labelKey: 'nav.fertilizer', icon: FlaskConical, color: 'text-agri-earth' },
-  { id: 'market' as const, labelKey: 'nav.market', icon: TrendingUp, color: 'text-neon-green' },
   { id: 'demand' as const, labelKey: 'nav.demand', icon: BarChart3, color: 'text-agri-water' },
+  { id: 'market' as const, labelKey: 'nav.market', icon: TrendingUp, color: 'text-neon-green' },
   { id: 'insights' as const, labelKey: 'nav.insights', icon: BarChart3, color: 'text-neon-pink' },
+  { id: 'irrigation' as const, labelKey: 'nav.irrigation', icon: Droplets, color: 'text-agri-water' },
+  { id: 'fertilizer' as const, labelKey: 'nav.fertilizer', icon: FlaskConical, color: 'text-agri-earth' },
+  { id: 'guidance' as const, labelKey: 'nav.guidance', icon: BookOpen, color: 'text-warning' },
 ];
 
 export function Navigation({ activeNav, onNavChange, isMobileMenuOpen, onClose, isLoggedIn }: NavigationProps) {

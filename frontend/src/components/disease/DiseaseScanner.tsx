@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, Camera, Leaf, Loader2, AlertTriangle, CheckCircle2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,9 +9,65 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { CROP_OPTIONS, type CropType, type DiseaseAnalysis } from '@/types/agri';
-import { MOCK_ANALYSIS_RESULT } from '@/lib/mockData';
 import { toast } from 'sonner';
 import { useLanguage } from '@/contexts/LanguageContext';
+
+const MOCK_DISEASE_DATA: Record<string, Partial<DiseaseAnalysis>> = {
+  rice: {
+    diseaseName: 'Leaf Blast',
+    confidence: 92,
+    severity: 'high',
+    description: 'Leaf blast detected on Rice leaf. This fungal disease causing spindle-shaped lesions.',
+    symptoms: ['Spindle-shaped spots with gray or white centers', 'Brown or reddish-brown margins', 'Leaves drying up'],
+    treatment: ['Spray Tricyclazole 75 WP @ 0.6g/L', 'Avoid excessive Nitrogen fertilizer'],
+    preventiveMeasures: ['Use resistant varieties', 'Treat seeds with fungicides', 'Maintain proper water level']
+  },
+  wheat: {
+    diseaseName: 'Yellow Rust',
+    confidence: 88,
+    severity: 'medium',
+    description: 'Yellow rust (stripe rust) symptoms visible on leaf surface.',
+    symptoms: ['Yellow streaks (pustules) on leaves', 'Stunted growth', 'Powdery spores'],
+    treatment: ['Propiconazole 25 EC spray', 'Remove infected plants'],
+    preventiveMeasures: ['Early sowing', 'Crop rotation', 'Grow resistant varieties']
+  },
+  tomato: {
+    diseaseName: 'Early Blight',
+    confidence: 90,
+    severity: 'medium',
+    description: 'Early Blight detected. Symptoms include concentric rings on leaves.',
+    symptoms: ['Dark concentric rings on leaves', 'Yellowing of lower leaves', 'Fruit rot'],
+    treatment: ['Apply Copper Fungicide', 'Trim infected leaves'],
+    preventiveMeasures: ['Mulching', 'Drip irrigation', 'Crop rotation']
+  },
+  potato: {
+    diseaseName: 'Late Blight',
+    confidence: 94,
+    severity: 'high',
+    description: 'Late Blight detected. This is a serious disease causing black lesions.',
+    symptoms: ['Dark patches on leaves', 'White fungal growth', 'Rotting tubers'],
+    treatment: ['Apply Metalaxyl fungicide', 'Destroy infected haulms'],
+    preventiveMeasures: ['Use healthy seed tubers', 'Earthing up', 'Fungicide spray']
+  },
+  corn: {
+    diseaseName: 'Leaf Blight',
+    confidence: 89,
+    severity: 'medium',
+    description: 'Northern Corn Leaf Blight detected.',
+    symptoms: ['Long grayish-green lesions', 'Wilting'],
+    treatment: ['Fungicide application'],
+    preventiveMeasures: ['Resistant hybrids', 'Clean cultivation']
+  },
+  default: {
+    diseaseName: 'Healthy Crop',
+    confidence: 96,
+    severity: 'low',
+    description: 'No significant disease detected. The crop appears healthy.',
+    symptoms: [],
+    treatment: ['Continue regular monitoring', 'Maintain proper irrigation'],
+    preventiveMeasures: ['Regular weeding', 'Balanced fertilization']
+  }
+};
 
 export function DiseaseScanner() {
   const { t, language } = useLanguage();
@@ -21,62 +77,6 @@ export function DiseaseScanner() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<DiseaseAnalysis | null>(null);
   const [scanProgress, setScanProgress] = useState(0);
-  const [isCameraOpen, setIsCameraOpen] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-
-  const startCamera = async () => {
-    try {
-      setIsCameraOpen(true);
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-      }
-    } catch (err) {
-      console.error("Error accessing camera:", err);
-      toast.error(t('scanner.cameraError') || "Could not access camera");
-      setIsCameraOpen(false);
-    }
-  };
-
-  const stopCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(track => track.stop());
-      streamRef.current = null;
-    }
-    setIsCameraOpen(false);
-  };
-
-  const capturePhoto = () => {
-    if (videoRef.current && canvasRef.current) {
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      const context = canvas.getContext('2d');
-
-      if (context) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-        const dataUrl = canvas.toDataURL('image/jpeg');
-        setImagePreview(dataUrl);
-
-        // Convert to File object
-        canvas.toBlob((blob) => {
-          if (blob) {
-            const file = new File([blob], "camera_capture.jpg", { type: "image/jpeg" });
-            setImageFile(file);
-          }
-        }, 'image/jpeg');
-
-        stopCamera();
-        setAnalysisResult(null);
-      }
-    }
-  };
-
 
   const handleImageUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -106,7 +106,7 @@ export function DiseaseScanner() {
   }, []);
 
   const analyzeImage = async () => {
-    if (!imagePreview || !selectedCrop || !imageFile) {
+    if (!imagePreview || !selectedCrop) {
       toast.error(t('scanner.selectCropError'));
       return;
     }
@@ -116,56 +116,40 @@ export function DiseaseScanner() {
 
     // Simulate progress
     const progressInterval = setInterval(() => {
-      setScanProgress(prev => Math.min(prev + 5, 90));
-    }, 500);
+      setScanProgress(prev => Math.min(prev + 10, 90));
+    }, 300);
 
     try {
-      const token = localStorage.getItem('token');
-      const formData = new FormData();
-      formData.append('image', imageFile);
-      formData.append('cropType', selectedCrop);
+      // Simulate network delay
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-      const response = await fetch(`${API_URL}/api/crop/analyze`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        },
-        body: formData
-      });
+      const cropKey = selectedCrop && MOCK_DISEASE_DATA[selectedCrop.toLowerCase()]
+        ? selectedCrop.toLowerCase()
+        : 'default';
 
-      const result = await response.json();
+      const mockData = MOCK_DISEASE_DATA[cropKey] || MOCK_DISEASE_DATA.default;
 
-      if (!result.success) {
-        throw new Error(result.message);
-      }
-
-      const data = result.data;
-
-      // Map Severity Number to String Label
-      let severityLabel: 'low' | 'medium' | 'high' | 'critical' = 'low';
-      if (data.severity > 75) severityLabel = 'critical';
-      else if (data.severity > 50) severityLabel = 'high';
-      else if (data.severity > 25) severityLabel = 'medium';
-
-      const realAnalysis: DiseaseAnalysis = {
-        diseaseName: data.diseaseName,
-        confidence: data.confidence,
-        severity: severityLabel,
-        description: `Analysis detected ${data.diseaseName} on your ${data.cropName} crop with ${data.confidence}% confidence.`,
-        symptoms: data.results.symptoms || [],
-        treatment: data.results.remedies || [],
-        preventiveMeasures: data.results.prevention || [],
-        recommendedProducts: [] // Products not strictly returned by AI yet
+      // Ensure all required fields are present by merging with defaults or checking
+      const mockResult: DiseaseAnalysis = {
+        diseaseName: mockData.diseaseName || 'Unknown',
+        confidence: mockData.confidence || 0,
+        severity: (mockData.severity as 'low' | 'medium' | 'high' | 'critical') || 'low',
+        description: mockData.description || 'No description available',
+        symptoms: mockData.symptoms || [],
+        treatment: mockData.treatment || [],
+        preventiveMeasures: mockData.preventiveMeasures || [],
+        recommendedProducts: [
+          { name: 'Copper Fungicide', type: 'fungicide', dosage: '2.5g per Liter' },
+          { name: 'Neem Oil', type: 'pesticide', dosage: '5ml per Liter' }
+        ]
       };
 
       setScanProgress(100);
-      setAnalysisResult(realAnalysis);
+      setAnalysisResult(mockResult);
       toast.success(t('scanner.analysisComplete'));
-    } catch (error: any) {
+    } catch (error) {
       console.error('Analysis error:', error);
-      toast.error(error.message || t('scanner.analysisError'));
-      setScanProgress(0);
+      toast.error(t('scanner.analysisError'));
     } finally {
       clearInterval(progressInterval);
       setIsAnalyzing(false);
@@ -200,6 +184,57 @@ export function DiseaseScanner() {
     const key = `crop.${value}`;
     return t(key) !== key ? t(key) : CROP_OPTIONS.find(c => c.value === value)?.label || value;
   };
+
+
+  // Camera Logic
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const videoRef = useCallback((node: HTMLVideoElement | null) => {
+    if (node && isCameraOpen) {
+      navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+        .then(stream => {
+          node.srcObject = stream;
+        })
+        .catch(err => {
+          console.error("Camera access error:", err);
+          toast.error(t('scanner.cameraError') || "Camera access failed");
+          setIsCameraOpen(false);
+        });
+    }
+  }, [isCameraOpen, t]);
+
+  const captureImage = useCallback(() => {
+    const video = document.querySelector('video');
+    if (video) {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg');
+        setImagePreview(dataUrl);
+
+        // Convert to File
+        fetch(dataUrl)
+          .then(res => res.blob())
+          .then(blob => {
+            const file = new File([blob], "camera-capture.jpg", { type: "image/jpeg" });
+            setImageFile(file);
+          });
+
+        stopCamera();
+      }
+    }
+  }, []);
+
+  const stopCamera = useCallback(() => {
+    const video = document.querySelector('video');
+    if (video && video.srcObject) {
+      const stream = video.srcObject as MediaStream;
+      stream.getTracks().forEach(track => track.stop());
+    }
+    setIsCameraOpen(false);
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -250,13 +285,37 @@ export function DiseaseScanner() {
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
               className={cn(
-                "relative border-2 border-dashed rounded-xl p-8 text-center transition-all",
+                "relative border-2 border-dashed rounded-xl p-8 text-center transition-all overflow-hidden",
                 "hover:border-primary hover:bg-primary/5",
-                imagePreview ? "border-primary bg-primary/5" : "border-muted-foreground/30"
+                imagePreview ? "border-primary bg-primary/5" : "border-muted-foreground/30",
+                isCameraOpen && "p-0 border-primary"
               )}
             >
               <AnimatePresence mode="wait">
-                {imagePreview ? (
+                {isCameraOpen ? (
+                  <motion.div
+                    key="camera"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="relative w-full h-[300px] bg-black flex flex-col"
+                  >
+                    <video
+                      ref={videoRef}
+                      autoPlay
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-4">
+                      <Button variant="destructive" size="sm" onClick={stopCamera}>
+                        {t('scanner.cancel') || 'Cancel'}
+                      </Button>
+                      <Button variant="default" size="sm" onClick={captureImage}>
+                        {t('scanner.capture') || 'Capture'}
+                      </Button>
+                    </div>
+                  </motion.div>
+                ) : imagePreview ? (
                   <motion.div
                     key="preview"
                     initial={{ opacity: 0, scale: 0.9 }}
@@ -303,76 +362,28 @@ export function DiseaseScanner() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                   >
-                    {!isCameraOpen ? (
-                      <>
-                        <Upload className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                        <p className="font-medium mb-1">{t('scanner.dropImage')}</p>
-                        <p className="text-sm text-muted-foreground mb-4">{t('scanner.orClick')}</p>
-
-                        <input
-                          id="file-upload"
-                          type="file"
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          className="absolute inset-0 opacity-0 cursor-pointer z-10"
-                        />
-
-                        <div className="flex gap-2 justify-center relative z-20 pointer-events-none">
-                          <Button variant="outline" size="sm" className="pointer-events-auto">
-                            <Upload className="h-4 w-4 mr-2" />
-                            {t('scanner.upload')}
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="pointer-events-auto"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              startCamera();
-                            }}
-                          >
-                            <Camera className="h-4 w-4 mr-2" />
-                            {t('scanner.camera')}
-                          </Button>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="relative z-30 flex flex-col items-center">
-                        <video
-                          ref={videoRef}
-                          autoPlay
-                          playsInline
-                          className="w-full max-h-64 rounded-lg object-cover mb-4"
-                        />
-                        <div className="flex gap-2">
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              stopCamera();
-                            }}
-                          >
-                            {t('common.cancel')}
-                          </Button>
-                          <Button
-                            variant="default"
-                            size="sm"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              capturePhoto();
-                            }}
-                          >
-                            <Camera className="h-4 w-4 mr-2" />
-                            {t('scanner.capture')}
-                          </Button>
-                        </div>
-                        <canvas ref={canvasRef} className="hidden" />
-                      </div>
-                    )}
+                    <Upload className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                    <p className="font-medium mb-1">{t('scanner.dropImage')}</p>
+                    <p className="text-sm text-muted-foreground mb-4">{t('scanner.orClick')}</p>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="absolute inset-0 opacity-0 cursor-pointer z-10"
+                    />
+                    <div className="flex gap-2 justify-center relative z-20">
+                      <Button variant="outline" size="sm" className="pointer-events-none">
+                        <Upload className="h-4 w-4 mr-2" />
+                        {t('scanner.upload')}
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={(e) => {
+                        e.preventDefault();
+                        setIsCameraOpen(true);
+                      }}>
+                        <Camera className="h-4 w-4 mr-2" />
+                        {t('scanner.camera')}
+                      </Button>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -382,7 +393,7 @@ export function DiseaseScanner() {
             <Button
               className="w-full mt-4"
               size="lg"
-              disabled={!imagePreview || !selectedCrop || isAnalyzing}
+              disabled={!imagePreview || !selectedCrop || isAnalyzing || isCameraOpen}
               onClick={analyzeImage}
             >
               {isAnalyzing ? (

@@ -1,0 +1,1497 @@
+[
+  {
+    "scheme_name": "AgriScheme_1",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Tomato",
+      "Maize",
+      "Cotton"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Punjab",
+      "Maharashtra"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_2",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Rice",
+      "Tomato"
+    ],
+    "states": [
+      "Maharashtra",
+      "Punjab"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_3",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Chili"
+    ],
+    "states": [
+      "Punjab",
+      "Tamil Nadu"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_4",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Tomato",
+      "Maize"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Karnataka",
+      "Telangana",
+      "Punjab"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_5",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Cotton",
+      "Sugarcane"
+    ],
+    "states": [
+      "Punjab",
+      "Telangana",
+      "Tamil Nadu",
+      "Karnataka"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_6",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Rice",
+      "Wheat",
+      "Cotton"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Punjab",
+      "Telangana",
+      "Tamil Nadu"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_7",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Sugarcane",
+      "Chili",
+      "Maize"
+    ],
+    "states": [
+      "Punjab",
+      "Tamil Nadu"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_8",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Maize"
+    ],
+    "states": [
+      "Maharashtra",
+      "Telangana",
+      "Andhra Pradesh"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_9",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Rice",
+      "Onion",
+      "Wheat"
+    ],
+    "states": [
+      "Punjab",
+      "Maharashtra",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_10",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Sugarcane"
+    ],
+    "states": [
+      "Telangana",
+      "Maharashtra"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_11",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Maize"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Punjab"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_12",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Sugarcane",
+      "Chili",
+      "Tomato"
+    ],
+    "states": [
+      "Maharashtra",
+      "Andhra Pradesh"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_13",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Tomato",
+      "Cotton",
+      "Onion"
+    ],
+    "states": [
+      "Maharashtra",
+      "Karnataka",
+      "Telangana"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_14",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Onion"
+    ],
+    "states": [
+      "Karnataka",
+      "Punjab",
+      "Telangana",
+      "Andhra Pradesh"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_15",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Tomato",
+      "Wheat",
+      "Rice"
+    ],
+    "states": [
+      "Punjab",
+      "Tamil Nadu",
+      "Telangana"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_16",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Sugarcane"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Punjab",
+      "Maharashtra"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_17",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Cotton",
+      "Rice"
+    ],
+    "states": [
+      "Punjab",
+      "Telangana",
+      "Karnataka"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_18",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Chili"
+    ],
+    "states": [
+      "Punjab",
+      "Telangana",
+      "Maharashtra"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_19",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Sugarcane",
+      "Rice"
+    ],
+    "states": [
+      "Maharashtra",
+      "Karnataka",
+      "Telangana",
+      "Tamil Nadu"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_20",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Maize",
+      "Tomato"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Punjab",
+      "Maharashtra"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_21",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Wheat",
+      "Maize"
+    ],
+    "states": [
+      "Telangana",
+      "Maharashtra"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_22",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Tomato",
+      "Maize",
+      "Sugarcane"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Karnataka"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_23",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Sugarcane",
+      "Maize"
+    ],
+    "states": [
+      "Telangana",
+      "Tamil Nadu",
+      "Maharashtra"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_24",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Maize",
+      "Rice",
+      "Wheat"
+    ],
+    "states": [
+      "Karnataka",
+      "Telangana",
+      "Andhra Pradesh"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_25",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Rice"
+    ],
+    "states": [
+      "Maharashtra",
+      "Punjab"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_26",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Tomato",
+      "Rice"
+    ],
+    "states": [
+      "Karnataka",
+      "Tamil Nadu",
+      "Maharashtra"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_27",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Chili",
+      "Maize",
+      "Cotton"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Telangana",
+      "Maharashtra",
+      "Karnataka"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_28",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Onion"
+    ],
+    "states": [
+      "Telangana",
+      "Punjab"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_29",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Maize",
+      "Onion"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Tamil Nadu",
+      "Karnataka"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_30",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Tomato"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh",
+      "Karnataka"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_31",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Sugarcane"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Karnataka"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_32",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Tomato",
+      "Cotton"
+    ],
+    "states": [
+      "Maharashtra",
+      "Telangana",
+      "Andhra Pradesh"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_33",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Wheat"
+    ],
+    "states": [
+      "Telangana",
+      "Maharashtra",
+      "Andhra Pradesh",
+      "Tamil Nadu"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_34",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Onion"
+    ],
+    "states": [
+      "Maharashtra",
+      "Tamil Nadu"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_35",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Cotton",
+      "Rice",
+      "Tomato"
+    ],
+    "states": [
+      "Telangana",
+      "Karnataka"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_36",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Maize",
+      "Chili"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Andhra Pradesh"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_37",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Rice",
+      "Tomato"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh",
+      "Maharashtra"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_38",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Rice",
+      "Chili"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Telangana",
+      "Karnataka"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_39",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Cotton",
+      "Onion"
+    ],
+    "states": [
+      "Maharashtra",
+      "Andhra Pradesh",
+      "Tamil Nadu"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_40",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Onion",
+      "Sugarcane"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Andhra Pradesh",
+      "Punjab",
+      "Karnataka"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_41",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Sugarcane",
+      "Wheat",
+      "Maize"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Telangana",
+      "Andhra Pradesh"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_42",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Tomato",
+      "Maize"
+    ],
+    "states": [
+      "Karnataka",
+      "Tamil Nadu",
+      "Punjab"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_43",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Onion"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh",
+      "Maharashtra",
+      "Tamil Nadu"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_44",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Wheat",
+      "Sugarcane",
+      "Onion"
+    ],
+    "states": [
+      "Punjab",
+      "Karnataka",
+      "Andhra Pradesh"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_45",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Wheat"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh",
+      "Tamil Nadu"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_46",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Maize",
+      "Chili"
+    ],
+    "states": [
+      "Punjab",
+      "Tamil Nadu",
+      "Telangana"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_47",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Onion",
+      "Maize"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh",
+      "Karnataka",
+      "Tamil Nadu"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_48",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Tomato",
+      "Wheat"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Punjab",
+      "Maharashtra"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_49",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Maize",
+      "Cotton",
+      "Sugarcane"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh",
+      "Tamil Nadu",
+      "Maharashtra"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_50",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Sugarcane",
+      "Chili"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Telangana"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_51",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Sugarcane"
+    ],
+    "states": [
+      "Karnataka",
+      "Maharashtra",
+      "Punjab"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_52",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Sugarcane",
+      "Onion"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Punjab",
+      "Karnataka",
+      "Maharashtra"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_53",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Cotton"
+    ],
+    "states": [
+      "Maharashtra",
+      "Punjab",
+      "Andhra Pradesh"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_54",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Cotton"
+    ],
+    "states": [
+      "Telangana",
+      "Karnataka",
+      "Punjab",
+      "Andhra Pradesh"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_55",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Rice"
+    ],
+    "states": [
+      "Maharashtra",
+      "Telangana"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_56",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Maize"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Punjab"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_57",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Maize",
+      "Cotton",
+      "Rice",
+      "Onion"
+    ],
+    "states": [
+      "Karnataka",
+      "Maharashtra",
+      "Telangana"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_58",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Chili",
+      "Tomato",
+      "Sugarcane"
+    ],
+    "states": [
+      "Punjab",
+      "Telangana"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_59",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Sugarcane",
+      "Cotton"
+    ],
+    "states": [
+      "Punjab",
+      "Tamil Nadu"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_60",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Maize",
+      "Tomato"
+    ],
+    "states": [
+      "Punjab",
+      "Karnataka",
+      "Maharashtra"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_61",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Tomato",
+      "Wheat",
+      "Sugarcane"
+    ],
+    "states": [
+      "Punjab",
+      "Karnataka",
+      "Andhra Pradesh"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_62",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Maize",
+      "Cotton"
+    ],
+    "states": [
+      "Telangana",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Andhra Pradesh"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_63",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Wheat",
+      "Cotton",
+      "Chili"
+    ],
+    "states": [
+      "Telangana",
+      "Karnataka",
+      "Andhra Pradesh",
+      "Tamil Nadu"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_64",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Tomato"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Tamil Nadu",
+      "Maharashtra"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_65",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Sugarcane",
+      "Wheat",
+      "Tomato"
+    ],
+    "states": [
+      "Karnataka",
+      "Maharashtra"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_66",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Tomato"
+    ],
+    "states": [
+      "Punjab",
+      "Karnataka",
+      "Maharashtra"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_67",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Maize",
+      "Chili",
+      "Sugarcane"
+    ],
+    "states": [
+      "Maharashtra",
+      "Andhra Pradesh",
+      "Tamil Nadu"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_68",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Chili",
+      "Rice"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Punjab",
+      "Karnataka"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_69",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Chili",
+      "Sugarcane",
+      "Onion"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Punjab"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_70",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Sugarcane",
+      "Rice",
+      "Maize"
+    ],
+    "states": [
+      "Punjab",
+      "Tamil Nadu",
+      "Telangana"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_71",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Tomato",
+      "Onion",
+      "Sugarcane"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Maharashtra",
+      "Andhra Pradesh"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_72",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Rice",
+      "Sugarcane"
+    ],
+    "states": [
+      "Punjab",
+      "Karnataka",
+      "Telangana"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_73",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Chili",
+      "Sugarcane",
+      "Maize"
+    ],
+    "states": [
+      "Punjab",
+      "Maharashtra",
+      "Karnataka",
+      "Andhra Pradesh"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_74",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Maize",
+      "Sugarcane",
+      "Wheat"
+    ],
+    "states": [
+      "Maharashtra",
+      "Karnataka",
+      "Punjab",
+      "Telangana"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_75",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Maize",
+      "Sugarcane"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh",
+      "Maharashtra",
+      "Telangana"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_76",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Rice",
+      "Maize",
+      "Tomato"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Maharashtra",
+      "Telangana"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_77",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Maize"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Maharashtra"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_78",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Maize"
+    ],
+    "states": [
+      "Maharashtra",
+      "Telangana",
+      "Andhra Pradesh",
+      "Karnataka"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_79",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Sugarcane"
+    ],
+    "states": [
+      "Telangana",
+      "Andhra Pradesh"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_80",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Sugarcane"
+    ],
+    "states": [
+      "Telangana",
+      "Maharashtra",
+      "Punjab"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_81",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Tomato"
+    ],
+    "states": [
+      "Punjab",
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_82",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Rice"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Telangana",
+      "Maharashtra",
+      "Andhra Pradesh"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_83",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Rice"
+    ],
+    "states": [
+      "Karnataka",
+      "Maharashtra",
+      "Punjab",
+      "Telangana"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_84",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Maize"
+    ],
+    "states": [
+      "Telangana",
+      "Karnataka"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_85",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Tomato",
+      "Cotton"
+    ],
+    "states": [
+      "Maharashtra",
+      "Karnataka",
+      "Telangana"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_86",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Tomato",
+      "Chili"
+    ],
+    "states": [
+      "Maharashtra",
+      "Telangana",
+      "Punjab"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_87",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Cotton",
+      "Onion"
+    ],
+    "states": [
+      "Karnataka",
+      "Tamil Nadu"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_88",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Wheat",
+      "Cotton"
+    ],
+    "states": [
+      "Maharashtra",
+      "Punjab",
+      "Telangana",
+      "Tamil Nadu"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_89",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Maize",
+      "Cotton"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra",
+      "Telangana"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_90",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Rice"
+    ],
+    "states": [
+      "Maharashtra",
+      "Karnataka",
+      "Tamil Nadu",
+      "Telangana"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_91",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Onion",
+      "Tomato"
+    ],
+    "states": [
+      "Telangana",
+      "Punjab"
+    ],
+    "category": "Storage"
+  },
+  {
+    "scheme_name": "AgriScheme_92",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Wheat",
+      "Chili"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Punjab",
+      "Maharashtra"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_93",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Wheat",
+      "Cotton",
+      "Rice",
+      "Maize"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Telangana",
+      "Maharashtra"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_94",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Tomato",
+      "Wheat",
+      "Maize"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Karnataka"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_95",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Tomato",
+      "Sugarcane",
+      "Cotton",
+      "Chili"
+    ],
+    "states": [
+      "Punjab",
+      "Andhra Pradesh"
+    ],
+    "category": "Insurance"
+  },
+  {
+    "scheme_name": "AgriScheme_96",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Maize",
+      "Rice"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Telangana",
+      "Karnataka"
+    ],
+    "category": "Income"
+  },
+  {
+    "scheme_name": "AgriScheme_97",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Maize",
+      "Cotton",
+      "Rice",
+      "Chili"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Telangana",
+      "Karnataka",
+      "Tamil Nadu"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_98",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Sugarcane",
+      "Rice"
+    ],
+    "states": [
+      "Tamil Nadu",
+      "Punjab"
+    ],
+    "category": "Irrigation"
+  },
+  {
+    "scheme_name": "AgriScheme_99",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Chili",
+      "Tomato",
+      "Sugarcane"
+    ],
+    "states": [
+      "Telangana",
+      "Tamil Nadu",
+      "Andhra Pradesh"
+    ],
+    "category": "Subsidy"
+  },
+  {
+    "scheme_name": "AgriScheme_100",
+    "description": "Government support scheme for farmers covering productivity and income stability.",
+    "eligible_crops": [
+      "Rice",
+      "Cotton"
+    ],
+    "states": [
+      "Telangana",
+      "Tamil Nadu"
+    ],
+    "category": "Storage"
+  }
+]

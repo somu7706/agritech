@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Phone, Key, ArrowRight, AlertCircle, RefreshCw } from 'lucide-react';
+import { FarmerData } from '@/types/agri';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
@@ -24,7 +25,7 @@ export function FarmerLogin({ onLogin, onRegisterClick }: FarmerLoginProps) {
 
         // Get registered farmers from persistent list
         const registeredFarmers = JSON.parse(localStorage.getItem('registeredFarmers') || '[]');
-        const existingFarmer = registeredFarmers.find((f: any) =>
+        const existingFarmer = registeredFarmers.find((f: FarmerData) =>
             f.farmerId?.toLowerCase() === input ||
             f.phone === input
         );
@@ -44,7 +45,7 @@ export function FarmerLogin({ onLogin, onRegisterClick }: FarmerLoginProps) {
             // Restore session by finding the farmer again
             const registeredFarmers = JSON.parse(localStorage.getItem('registeredFarmers') || '[]');
             const input = identifier.trim().toLowerCase();
-            const existingFarmer = registeredFarmers.find((f: any) =>
+            const existingFarmer = registeredFarmers.find((f: FarmerData) =>
                 f.farmerId?.toLowerCase() === input ||
                 f.phone === input
             );

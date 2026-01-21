@@ -66,7 +66,8 @@ export function useWeather() {
         const farmerData = farmerDataString ? JSON.parse(farmerDataString) : null;
         const district = farmerData?.district || 'Hyderabad';
 
-        const response = await fetch(`http://localhost:5000/api/weather?location=${encodeURIComponent(district)}`);
+        const API_URL = import.meta.env.VITE_API_URL || 'https://weak-baboons-sniff.loca.lt';
+        const response = await fetch(`${API_URL}/api/weather?location=${encodeURIComponent(district)}`);
         const json = await response.json();
 
         if (json.success) {
@@ -109,7 +110,8 @@ export function useWeather() {
     const district = farmerData?.district || 'Hyderabad';
 
     try {
-      const response = await fetch(`http://localhost:5000/api/weather?location=${encodeURIComponent(district)}`);
+      const API_URL = import.meta.env.VITE_API_URL || 'https://weak-baboons-sniff.loca.lt';
+      const response = await fetch(`${API_URL}/api/weather?location=${encodeURIComponent(district)}`);
       const json = await response.json();
       if (json.success) setWeather(json.data);
     } catch (err) {

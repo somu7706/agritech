@@ -1,271 +1,234 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FlaskConical, Leaf, AlertTriangle, CheckCircle2, TrendingUp, Sparkles, Loader2, Clock, ShieldCheck } from 'lucide-react';
+import { Send, User, Bot, Sparkles, AlertTriangle, Loader2, FlaskConical, ChevronRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { CROP_OPTIONS, type CropType } from '@/types/agri';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/contexts/LanguageContext';
+
+interface Message {
+  id: string;
+  text: string;
+  sender: 'user' | 'bot';
+  timestamp: Date;
+  navigateTo?: string;
+}
 
 export function FertilizerAdvisor() {
-  const [selectedCrop, setSelectedCrop] = useState<CropType | ''>('');
-  const [growthStage, setGrowthStage] = useState('');
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [showResults, setShowResults] = useState(false);
-  const { t } = useLanguage();
+  const { language } = useLanguage();
+  const navigate = useNavigate();
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: '1',
+      text: language === 'te'
+        ? "ఎరువులు, పోషకాలు లేదా నేల ఆరోగ్యం గురించి ప్రశ్న అడగండి."
+        : language === 'hi'
+          ? "उर्वरक, पोषक तत्व या मिट्टी से संबंधित प्रश्न पूछें।"
+          : "Ask a specific question about fertilizers, nutrients, or soil health.",
+      sender: 'bot',
+      timestamp: new Date()
+    }
+  ]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isOnline, setIsOnline] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const growthStages = [
-    { value: 'seedling', label: t('stage.seedling'), icon: '🌱' },
-    { value: 'vegetative', label: t('stage.vegetative'), icon: '🌿' },
-    { value: 'flowering', label: t('stage.flowering'), icon: '🌸' },
-    { value: 'fruiting', label: t('stage.fruiting'), icon: '🍅' },
-    { value: 'harvest', label: t('stage.harvest'), icon: '🌾' },
-  ];
+  const PYTHON_API_URL = 'https://wide-corners-clean.loca.lt'; // Python Chatbot Backend
 
-  const [aiRecs, setAiRecs] = useState<any[]>([]);
+  // Check backend health on mount
+  useEffect(() => {
+    fetch(`${PYTHON_API_URL}/health`)
+      .then(() => setIsOnline(true))
+      .catch(() => setIsOnline(false));
+  }, []);
 
-  const handleGetAdvice = async () => {
-    if (!selectedCrop || !growthStage) return;
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-    setIsAnalyzing(true);
-    setShowResults(false);
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSend = async () => {
+    if (!input.trim() || isLoading) return;
+
+    const userMsg: Message = {
+      id: Date.now().toString(),
+      text: input,
+      sender: 'user',
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMsg]);
+    setInput('');
+    setIsLoading(true);
 
     try {
-      const token = localStorage.getItem('token');
-      const farmerData = JSON.parse(localStorage.getItem('farmerData') || '{}');
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-
-      const response = await fetch(`${API_URL}/api/ai/copilot/fertilizer`, {
+      const response = await fetch(`${PYTHON_API_URL}/chat`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          crop: selectedCrop,
-          growthStage,
-          district: farmerData.district || 'Guntur',
-          state: farmerData.state || 'Andhra Pradesh'
+          message: userMsg.text,
+          context: "Focus on fertilizer recommendations, soil health, and nutrient management.",
+          language: language === 'te' ? 'Telugu' : language === 'hi' ? 'Hindi' : 'English'
         })
       });
 
-      const result = await response.json();
-      if (result.success) {
-        setAiRecs(result.data);
-        setShowResults(true);
-      }
+      if (!response.ok) throw new Error('API Error');
+
+      const data = await response.json();
+
+      const botMsg: Message = {
+        id: (Date.now() + 1).toString(),
+        text: data.response,
+        sender: 'bot',
+        timestamp: new Date(),
+        navigateTo: data.navigate_to
+      };
+
+      setMessages(prev => [...prev, botMsg]);
     } catch (error) {
-      console.error("Fertilizer AI Error:", error);
+      console.error("Chat Error:", error);
+      setMessages(prev => [...prev, {
+        id: (Date.now() + 1).toString(),
+        text: isOnline ? "Sorry, something went wrong processing your request." : "The Fertilizer AI Service (Python) is not running. Please ensure 'chatbot_backend.py' is started.",
+        sender: 'bot',
+        timestamp: new Date()
+      }]);
     } finally {
-      setIsAnalyzing(false);
+      setIsLoading(false);
     }
   };
 
-  const getCropLabel = (value: string) => {
-    return t(`crop.${value}`);
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') handleSend();
   };
 
-  const currentRecs = aiRecs;
-
   return (
-    <div className="space-y-10 max-w-5xl mx-auto py-4">
-      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-3 mb-3">
-            <div className="p-3 bg-amber-500/10 rounded-2xl text-amber-600">
-              <FlaskConical className="h-8 w-8" />
-            </div>
-            <h1 className="text-4xl font-black bg-gradient-to-r from-amber-600 to-primary bg-clip-text text-transparent uppercase tracking-tight">
-              {t('fertilizer.title')}
+    <div className="max-w-4xl mx-auto py-4 space-y-6">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center justify-between"
+      >
+        <div className="flex items-center gap-3">
+          <div className="p-3 bg-emerald-500/10 rounded-2xl text-emerald-600">
+            <FlaskConical className="h-8 w-8" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-black bg-gradient-to-r from-emerald-600 to-primary bg-clip-text text-transparent uppercase tracking-tight">
+              Fertilizer AI Chat
             </h1>
+            <p className="text-muted-foreground font-medium">Expert Advice on Nutrients & Soil</p>
           </div>
-          <p className="text-muted-foreground font-medium text-lg">{t('fertilizer.desc')}</p>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex -space-x-3">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="h-10 w-10 rounded-full border-4 border-background bg-muted flex items-center justify-center overflow-hidden shadow-lg">
-                <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i}`} alt="user" />
-              </div>
-            ))}
-          </div>
-          <div className="ml-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground bg-primary/5 px-3 py-1.5 rounded-full border border-primary/10 flex items-center gap-2">
-            <ShieldCheck className="h-3 w-3 text-primary" />
-            AI Verified Advice
-          </div>
+
+        {/* Status Badge */}
+        <div className={cn(
+          "px-3 py-1.5 rounded-full border text-[10px] font-black uppercase tracking-widest flex items-center gap-2",
+          isOnline ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" : "bg-red-500/10 text-red-600 border-red-500/20"
+        )}>
+          <div className={cn("h-2 w-2 rounded-full", isOnline ? "bg-emerald-500 animate-pulse" : "bg-red-500")} />
+          {isOnline ? "AI Active" : "Service Offline"}
         </div>
       </motion.div>
 
-      {/* Selection Cards */}
-      <div className="grid md:grid-cols-2 gap-8">
-        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <Card className="p-8 rounded-[2rem] border-none shadow-xl hover:shadow-2xl transition-all h-full bg-card">
-            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-6 flex items-center gap-3">
-              <Leaf className="h-5 w-5 text-primary" />
-              {t('fertilizer.selectCrop')}
-            </h3>
-            <Select value={selectedCrop} onValueChange={(v) => setSelectedCrop(v as CropType)}>
-              <SelectTrigger className="h-14 bg-background border-primary/10 rounded-xl font-bold transition-all focus:border-primary shadow-inner">
-                <SelectValue placeholder={t('fertilizer.chooseCrop')} />
-              </SelectTrigger>
-              <SelectContent>
-                {CROP_OPTIONS.map(crop => (
-                  <SelectItem key={crop.value} value={crop.value} className="font-bold">
-                    <span className="flex items-center gap-3">
-                      <span className="text-xl">{crop.icon}</span>
-                      <span>{getCropLabel(crop.value)}</span>
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Card>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
-          <Card className="p-8 rounded-[2rem] border-none shadow-xl hover:shadow-2xl transition-all h-full bg-card">
-            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-6 flex items-center gap-3">
-              <TrendingUp className="h-5 w-5 text-emerald-500" />
-              {t('fertilizer.growthStage')}
-            </h3>
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
-              {growthStages.map(stage => (
-                <button
-                  key={stage.value}
-                  onClick={() => setGrowthStage(stage.value)}
-                  className={cn(
-                    "flex flex-col items-center justify-center p-3 rounded-2xl border-2 transition-all group",
-                    growthStage === stage.value
-                      ? "bg-primary border-primary text-white shadow-lg shadow-primary/20 scale-105"
-                      : "bg-muted/30 border-transparent hover:border-primary/20"
-                  )}
-                >
-                  <span className="text-2xl mb-2 group-hover:scale-110 transition-transform">{stage.icon}</span>
-                  <span className="text-[9px] font-black uppercase tracking-tight text-center">{stage.label}</span>
-                </button>
-              ))}
-            </div>
-          </Card>
-        </motion.div>
-      </div>
-
-      <Button
-        className="w-full h-16 text-sm font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 rounded-2xl active:scale-[0.98] transition-all bg-gradient-to-r from-primary to-emerald-600"
-        size="lg"
-        disabled={!selectedCrop || !growthStage || isAnalyzing}
-        onClick={handleGetAdvice}
-      >
-        {isAnalyzing ? (
-          <div className="flex items-center gap-4">
-            <Loader2 className="h-5 w-5 animate-spin" />
-            Analyzing Growth Parameters...
-          </div>
-        ) : (
-          <div className="flex items-center gap-3">
-            <Sparkles className="h-5 w-5" />
-            {t('fertilizer.getRecommendations')}
-          </div>
-        )}
-      </Button>
-
-      {/* Recommendations Results */}
-      <AnimatePresence mode="wait">
-        {showResults && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            className="space-y-8"
-          >
-            <div className="flex items-center justify-between px-2">
-              <div className="flex items-center gap-3">
-                <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <h3 className="text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">{t('fertilizer.recommended')}</h3>
+      {/* Chat Area */}
+      <Card className="h-[600px] flex flex-col border-none shadow-2xl rounded-[2rem] overflow-hidden bg-card/50 backdrop-blur-sm">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin scrollbar-thumb-primary/10 scrollbar-track-transparent">
+          {messages.map((msg) => (
+            <motion.div
+              key={msg.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={cn(
+                "flex gap-4 max-w-[80%]",
+                msg.sender === 'user' ? "ml-auto flex-row-reverse" : ""
+              )}
+            >
+              <div className={cn(
+                "h-10 w-10 rounded-full flex items-center justify-center shrink-0 shadow-lg",
+                msg.sender === 'user' ? "bg-primary text-white" : "bg-emerald-500 text-white"
+              )}>
+                {msg.sender === 'user' ? <User className="h-5 w-5" /> : <Bot className="h-5 w-5" />}
               </div>
-              <Badge className="bg-emerald-500/10 text-emerald-600 border-none font-black uppercase tracking-[0.2em] text-[10px]">Optimal Mix Found</Badge>
-            </div>
 
-            {currentRecs.length > 0 ? (
-              <div className="grid gap-8">
-                {currentRecs.map((rec, i) => (
+              <div className={cn(
+                "p-5 rounded-3xl shadow-sm text-sm leading-relaxed",
+                msg.sender === 'user'
+                  ? "bg-primary/10 text-foreground rounded-tr-none"
+                  : "bg-white dark:bg-muted text-foreground rounded-tl-none border-2 border-emerald-500/10"
+              )}>
+                <p className="whitespace-pre-wrap">{msg.text}</p>
+
+                {msg.navigateTo && (
                   <motion.div
-                    key={rec.name}
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="group relative rounded-[2.5rem] border-2 border-primary/5 bg-white dark:bg-card p-8 hover:border-primary/30 hover:shadow-2xl transition-all duration-500 overflow-hidden"
+                    className="mt-4 pt-4 border-t border-emerald-500/10"
                   >
-                    <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
-                      <FlaskConical className="h-32 w-32" />
-                    </div>
-
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 relative z-10">
-                      <div>
-                        <div className="flex items-center gap-3 mb-2">
-                          <Badge className="bg-primary/10 text-primary border-none font-black uppercase tracking-widest text-[9px] px-3">NPK: {rec.npk}</Badge>
-                          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground opacity-50">{rec.type}</span>
-                        </div>
-                        <h4 className="font-black text-4xl tracking-tighter text-foreground group-hover:text-primary transition-colors">{rec.name}</h4>
-                      </div>
-                      <div className="flex flex-col items-end">
-                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-1">Concentration</p>
-                        <div className="flex gap-1">
-                          {[1, 2, 3, 4, 5].map(star => (
-                            <div key={star} className={cn("h-1.5 w-6 rounded-full", star <= 4 ? "bg-primary" : "bg-muted")} />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-6 relative z-10">
-                      <div className="p-6 rounded-3xl bg-primary/5 border border-primary/10 flex items-center gap-5 transition-all group-hover:bg-primary/10">
-                        <div className="h-14 w-14 rounded-2xl bg-white dark:bg-black/20 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                          <CheckCircle2 className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">{t('fertilizer.dosage')}</p>
-                          <p className="text-xl font-black">{rec.dosage}</p>
-                        </div>
-                      </div>
-                      <div className="p-6 rounded-3xl bg-emerald-500/5 border border-emerald-500/10 flex items-center gap-5 transition-all group-hover:bg-emerald-500/10">
-                        <div className="h-14 w-14 rounded-2xl bg-white dark:bg-black/20 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                          <Clock className="h-6 w-6 text-emerald-500" />
-                        </div>
-                        <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">{t('fertilizer.timing')}</p>
-                          <p className="text-lg font-black leading-tight">{rec.timing}</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.5 + i * 0.1 }}
-                      className="mt-8 p-6 rounded-3xl bg-amber-500/5 border-2 border-dashed border-amber-500/20 flex items-center gap-4 text-sm"
+                    <Button
+                      onClick={() => navigate(msg.navigateTo!)}
+                      variant="outline"
+                      className="w-full justify-between bg-emerald-500/5 hover:bg-emerald-500/10 border-emerald-500/20 text-emerald-600 font-bold group"
                     >
-                      <div className="h-10 w-10 rounded-full bg-amber-500/10 flex items-center justify-center shrink-0">
-                        <AlertTriangle className="h-5 w-5 text-amber-600" />
-                      </div>
-                      <p className="text-amber-800 dark:text-amber-200 font-bold uppercase tracking-tight text-xs leading-relaxed">{rec.safety}</p>
-                    </motion.div>
+                      {language === 'te' ? 'ఫీచర్ తెరవండి' : language === 'hi' ? 'सुविधा खोलें' : 'Open Feature'}
+                      <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </Button>
                   </motion.div>
-                ))}
+                )}
+
+                <p className="text-[10px] opacity-40 mt-2 font-medium uppercase tracking-wider">
+                  {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </p>
               </div>
-            ) : (
-              <Card className="p-20 text-center rounded-[3rem] border-4 border-dashed border-muted bg-transparent">
-                <div className="h-24 w-24 bg-muted/50 rounded-full flex items-center justify-center mx-auto mb-8 opacity-30 shadow-inner">
-                  <Leaf className="h-12 w-12" />
-                </div>
-                <h4 className="text-2xl font-black text-muted-foreground mb-2">Parameters Required</h4>
-                <p className="text-muted-foreground font-medium max-w-sm mx-auto">Please select a growth stage to activate the AI recommendation engine.</p>
-              </Card>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          ))}
+
+          {isLoading && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-4">
+              <div className="h-10 w-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-lg">
+                <Loader2 className="h-5 w-5 animate-spin" />
+              </div>
+              <div className="p-5 rounded-3xl rounded-tl-none bg-white dark:bg-muted text-foreground border-2 border-emerald-500/10 flex items-center gap-2">
+                <span className="text-xs font-bold text-muted-foreground animate-pulse">Thinking...</span>
+              </div>
+            </motion.div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input Area */}
+        <div className="p-4 bg-background/80 backdrop-blur border-t flex gap-3">
+          <Input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyPress}
+            placeholder="Ask about NPK, Urea, or Organic Fertilizers..."
+            className="h-14 rounded-2xl border-2 border-muted focus:border-emerald-500 text-lg shadow-inner bg-muted/30"
+            disabled={isLoading}
+          />
+          <Button
+            onClick={handleSend}
+            disabled={isLoading || !input.trim()}
+            className="h-14 w-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-500/20 shrink-0"
+          >
+            {isLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Send className="h-6 w-6" />}
+          </Button>
+        </div>
+      </Card>
+
+      {!isOnline && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center justify-center gap-2 text-red-500 text-sm font-medium bg-red-500/5 p-3 rounded-xl border border-red-500/10">
+          <AlertTriangle className="h-4 w-4" />
+          <span>Backend Offline: Run 'python chatbot_backend.py' in /fertilizer folder.</span>
+        </motion.div>
+      )}
     </div>
   );
 }
